@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CEGIT · Nos plateformes</title>
+<meta name="description" content="Démonstrateurs et plateformes cartocentrées du CEGIT, Centre d'Expertise en Géomatique et Ingénierie Territoriale : santé, sécurité routière, patrimoine, entrepreneuriat, collectivités, API géospatiales.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&family=Open+Sans:wght@400;600;700&display=swap">
+<style>
+:root{
+  --bg:#F6F6F4; --surface:#FFFFFF; --soft:#EEEEEB; --line:#E2E2DE;
+  --fg:#2B2B2A; --muted:#5A5A57;
+  --brand:#3C3C3B; --brand-deep:#2B2B2A;
+  --accent:#F39200; --accent-strong:#D46F00; --accent-soft:#FDEBD3; --accent-ink:#8A4700;
+  --shadow:0 10px 24px rgba(30,30,30,.10);
+  --f-display:"Ubuntu",system-ui,sans-serif; --f-body:"Open Sans",system-ui,sans-serif;
+  --r:12px;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#161615; --surface:#1F1F1E; --soft:#2A2A28; --line:#353533;
+  --fg:#EDEDEA; --muted:#B0B0AB; --brand:#2A2A28; --brand-deep:#121211;
+  --accent-soft:#3A2A18; --accent-ink:#F7B866; --shadow:0 10px 24px rgba(0,0,0,.45); color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 var(--f-body)}
+a{color:var(--accent-ink)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* En-tête */
+header.top{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--fg)}
+.brand img{height:36px;width:auto;display:block}
+.wordmark{font:700 22px/1 var(--f-display);letter-spacing:.04em}
+.wordmark span{color:var(--accent)}
+nav a{font:500 15px var(--f-display);color:var(--muted);text-decoration:none;margin-left:20px}
+nav a:hover{color:var(--accent-strong)}
+
+/* Bandeau */
+.hero{background:var(--brand-deep);color:#fff;padding:72px 0 64px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;
+  border:56px solid var(--accent);opacity:.18}
+.hero .kicker{font:500 14px var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.hero h1{font:700 clamp(30px,4.6vw,48px)/1.15 var(--f-display);margin:12px 0 18px;max-width:780px}
+.hero p{max-width:700px;color:#D9D9D6;margin:0 0 10px;font-size:17px}
+.hero .credo{margin-top:22px;font:italic 500 18px var(--f-display);color:#fff}
+.hero .credo::before{content:"";display:inline-block;width:28px;height:3px;background:var(--accent);vertical-align:middle;margin-right:12px}
+
+/* Filtres */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:40px 0 8px}
+.filters button{font:500 14px var(--f-display);border:1px solid var(--line);background:var(--surface);color:var(--fg);
+  padding:7px 14px;border-radius:999px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* Sections et cartes */
+section.group{margin:36px 0 8px}
+section.group h2{font:700 22px var(--f-display);margin:0 0 4px}
+section.group > p{color:var(--muted);margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px 22px 18px;
+  display:flex;flex-direction:column;border-top:4px solid var(--accent);transition:box-shadow .15s, transform .15s}
+.card:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
+.card h3{font:700 20px var(--f-display);margin:0}
+.card .tag{font:500 13px var(--f-display);color:var(--accent-ink);margin:2px 0 10px}
+.card p{margin:0 0 16px;color:var(--muted);font-size:15px;flex:1}
+.card .actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn{font:500 14px var(--f-display);text-decoration:none;padding:8px 14px;border-radius:8px}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accent-strong)}
+.btn.ghost{border:1px solid var(--line);color:var(--fg)}
+.btn.ghost:hover{border-color:var(--accent)}
+.badge{display:inline-block;font:500 11px var(--f-display);text-transform:uppercase;letter-spacing:.06em;
+  background:var(--accent-soft);color:var(--accent-ink);padding:2px 8px;border-radius:4px;margin-left:8px;vertical-align:middle}
+.hidden{display:none}
+
+.note{margin:44px 0 0;padding:18px 20px;background:var(--soft);border-radius:var(--r);color:var(--muted);font-size:14px}
+
+footer{margin-top:56px;background:var(--brand-deep);color:#D6D6D2;padding:32px 0;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer a{color:#F7B866}
+@media (max-width:640px){nav{display:none}.hero{padding:52px 0 44px}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="https://cegitgroup.com" aria-label="CEGIT, site officiel">
+      <!-- Pour afficher le logo officiel : déposer le fichier dans assets/logo-cegit.png -->
+      <img src="assets/logo-cegit.png" alt="CEGIT" onerror="this.remove()">
+      <span class="wordmark">CEG<span>IT</span></span>
+    </a>
+    <nav aria-label="Navigation">
+      <a href="#plateformes">Plateformes</a>
+      <a href="https://cegitgroup.com">Site du CEGIT</a>
+      <a href="https://github.com/cegitgroup">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="kicker">Centre d'Expertise en Géomatique et Ingénierie Territoriale</div>
+    <h1>Des plateformes cartocentrées au service des territoires africains</h1>
+    <p>Le CEGIT transforme les données géographiques en outils d'aide à la décision pour les institutions, les collectivités et les acteurs du développement, au Sénégal et en Afrique de l'Ouest.</p>
+    <p>Retrouvez ici nos démonstrateurs en ligne : chacun se consulte librement dans le navigateur.</p>
+    <div class="credo">Convaincre par la démonstration</div>
+  </div>
+</div>
+
+<main class="wrap" id="plateformes">
+
+  <div class="filters" role="group" aria-label="Filtrer par domaine">
+    <button type="button" data-filter="all" aria-pressed="true">Toutes</button>
+    <button type="button" data-filter="pilotage" aria-pressed="false">Pilotage des politiques publiques</button>
+    <button type="button" data-filter="collectivites" aria-pressed="false">Collectivités</button>
+    <button type="button" data-filter="reseaux" aria-pressed="false">Citoyenneté et réseaux</button>
+    <button type="button" data-filter="api" aria-pressed="false">API et services</button>
+  </div>
+
+  <section class="group" data-group="pilotage">
+    <h2>Pilotage des politiques publiques</h2>
+    <p>Observatoires et atlas pour suivre, comparer et décider à l'échelle nationale et territoriale.</p>
+    <div class="grid">
+      <article class="card">
+        <h3>C-Health <span class="badge">Démonstrateur</span></h3>
+        <div class="tag">Santé</div>
+        <p>Atlas cartocentré de la santé au Sénégal : structures de soins, pyramide sanitaire, déserts médicaux, accessibilité et aide à l'implantation.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://cegitgroup.github.io/C-Health/">Ouvrir la démo</a>
+          <a class="btn ghost" href="https://github.com/cegitgroup/C-Health">Dépôt</a>
+        </div>
+      </article>
+      <article class="card">
+        <h3>Yoon Wu Wóor <span class="badge">Prototype</span></h3>
+        <div class="tag">Sécurité routière</div>
+        <p>Observatoire national de la sécurité routière, inspiré de l'ONISR : accidentalité, zones à risque, indicateurs et rapports pour l'ensemble des acteurs de la route.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://cegitgroup.github.io/yoonwuwoor/">Ouvrir la démo</a>
+          <a class="btn ghost" href="https://github.com/cegitgroup/yoonwuwoor">Dépôt</a>
+        </div>
+      </article>
+      <article class="card">
+        <h3>Defar <span class="badge">Prototype</span></h3>
+        <div class="tag">Entrepreneuriat des jeunes</div>
+        <p>Atlas de l'entrepreneuriat jeune : guichet d'orientation vers les structures d'appui et tableau de pilotage territorial de la formalisation.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://cegitgroup.github.io/Defar/">Ouvrir la démo</a>
+          <a class="btn ghost" href="https://github.com/cegitgroup/Defar">Dépôt</a>
+        </div>
+      </article>
+      <article class="card">
+        <h3>PatriBâti <span class="badge">Prototype</span></h3>
+        <div class="tag">Patrimoine bâti de l'État</div>
+        <p>Inventaire cartographique, suivi et valorisation du patrimoine bâti de l'État, au Sénégal et à l'étranger : affectations, titres, occupants, contentieux.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://cegitgroup.github.io/patribati/">Ouvrir la démo</a>
+          <a class="btn ghost" href="https://github.com/cegitgroup/patribati">Dépôt</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="group" data-group="collectivites">
+    <h2>Collectivités</h2>
+    <p>Portails communaux qui rapprochent la commune de ses habitants, avec la carte au cœur du service.</p>
+    <div class="grid">
+      <article class="card">
+        <h3>Golf Sud <span class="badge">Prototype</span></h3>
+        <div class="tag">Commune de Golf Sud, Guédiawaye</div>
+        <p>Portail communal : démarches, actualités, équipements de proximité sur carte, informations pratiques et vigilance météo.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://cegitgroup.github.io/Golf-Sud/">Ouvrir la démo</a>
+          <a class="btn ghost" href="https://github.com/cegitgroup/Golf-Sud">Dépôt</a>
+        </div>
+      </article>
+      <article class="card">
+        <h3>Koki <span class="badge">Prototype</span></h3>
+        <div class="tag">Commune de Coki / Koki, Louga</div>
+        <p>Site de la commune : accès directs, démarches les plus demandées, agenda, chiffres clés, projets et carte du territoire.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://cegitgroup.github.io/koki-ville/">Ouvrir la démo</a>
+          <a class="btn ghost" href="https://github.com/cegitgroup/koki-ville">Dépôt</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="group" data-group="reseaux">
+    <h2>Citoyenneté et réseaux</h2>
+    <p>Plateformes de dialogue, de mise en réseau et d'organisation des acteurs.</p>
+    <div class="grid">
+      <article class="card">
+        <h3>PoliScope <span class="badge">Prototype</span></h3>
+        <div class="tag">Stratégie politique</div>
+        <p>Poste de pilotage territorial des partis et coalitions : voir le territoire, organiser le maillage, prioriser l'action.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://cegitgroup.github.io/poliscope/">Ouvrir la démo</a>
+          <a class="btn ghost" href="https://github.com/cegitgroup/poliscope">Dépôt</a>
+        </div>
+      </article>
+      <article class="card">
+        <h3>PDNT <span class="badge">Prototype</span></h3>
+        <div class="tag">Parlons de nos Territoires</div>
+        <p>Plateforme de dialogue, de connaissances et de réseaux pour les acteurs territoriaux du Sénégal : ingénierie territoriale, numérique, géomatique.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://cegitgroup.github.io/pdnt/">Ouvrir la démo</a>
+          <a class="btn ghost" href="https://github.com/cegitgroup/pdnt">Dépôt</a>
+        </div>
+      </article>
+      <article class="card">
+        <h3>RISCE Talents <span class="badge">Prototype</span></h3>
+        <div class="tag">Talents de la diaspora · partenariat RISCE</div>
+        <p>Carte des talents et des entrepreneurs de la diaspora sénégalaise, pour trouver le bon profil au bon endroit.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://cegitgroup.github.io/Atlas-des-Talents/">Ouvrir la démo</a>
+          <a class="btn ghost" href="https://github.com/cegitgroup/Atlas-des-Talents">Dépôt</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="group" data-group="api">
+    <h2>API et services</h2>
+    <p>Des briques géospatiales réutilisables, bâties sur une pile open source.</p>
+    <div class="grid">
+      <article class="card">
+        <h3>API CEGIT <span class="badge">Prototype</span></h3>
+        <div class="tag">Portail développeurs</div>
+        <p>Services REST documentés pour localiser, enrichir et analyser les données territoriales : géocodage, adresses, itinéraires, limites administratives, risques…</p>
+        <div class="actions">
+          <a class="btn primary" href="https://cegitgroup.github.io/api-cegit/">Ouvrir le portail</a>
+          <a class="btn ghost" href="https://github.com/cegitgroup/api-cegit">Dépôt</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <p class="note">Ces plateformes sont des démonstrateurs conçus par le CEGIT. Sauf mention contraire, les données qu'elles présentent sont fictives ou simulées à des fins d'illustration, et elles n'émanent pas des institutions auxquelles elles sont destinées.</p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© <span id="y">2026</span> CEGIT · Centre d'Expertise en Géomatique et Ingénierie Territoriale</div>
+    <div><a href="https://cegitgroup.com">cegitgroup.com</a> · <a href="mailto:developpement@cegitgroup.com">developpement@cegitgroup.com</a></div>
+  </div>
+</footer>
+
+<script>
+document.getElementById('y').textContent = new Date().getFullYear();
+const buttons = document.querySelectorAll('.filters button');
+buttons.forEach(b => b.addEventListener('click', () => {
+  const f = b.dataset.filter;
+  buttons.forEach(x => x.setAttribute('aria-pressed', x === b));
+  document.querySelectorAll('section.group').forEach(s =>
+    s.classList.toggle('hidden', f !== 'all' && s.dataset.group !== f));
+}));
+</script>
+</body>
+</html>
