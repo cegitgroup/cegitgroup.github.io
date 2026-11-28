@@ -63,8 +63,8 @@ section.group > p{color:var(--muted);margin:0 0 18px}
 .card h3{font:700 20px var(--f-display);margin:0}
 .card .tag{font:500 13px var(--f-display);color:var(--accent-ink);margin:2px 0 10px}
 .card p{margin:0 0 16px;color:var(--muted);font-size:15px;flex:1}
-.card .actions{display:flex;gap:10px;flex-wrap:wrap}
-.btn{font:500 14px var(--f-display);text-decoration:none;padding:8px 14px;border-radius:8px}
+.card .actions{display:flex;justify-content:center}
+.btn{font:500 14px var(--f-display);text-decoration:none;padding:9px 18px;border-radius:8px;border:0;cursor:pointer}
 .btn.primary{background:var(--accent);color:#fff}
 .btn.primary:hover{background:var(--accent-strong)}
 .btn.ghost{border:1px solid var(--line);color:var(--fg)}
@@ -75,6 +75,24 @@ section.group > p{color:var(--muted);margin:0 0 18px}
 
 .note{margin:44px 0 0;padding:22px 24px;background:var(--soft);border-left:4px solid var(--accent);border-radius:var(--r);color:var(--fg);font:500 18px/1.5 var(--f-display);text-align:center}
 
+
+/* Demande de démo */
+dialog.demo{border:0;border-radius:var(--r);padding:0;width:min(520px,calc(100% - 32px));background:var(--surface);color:var(--fg);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+dialog.demo::backdrop{background:rgba(20,20,19,.6)}
+.demo-head{background:var(--brand-deep);color:#fff;padding:20px 24px;border-top:4px solid var(--accent)}
+.demo-head .kicker{font:500 12px var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.demo-head h2{font:700 21px var(--f-display);margin:4px 0 0}
+.demo form{padding:20px 24px 22px}
+.demo .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.demo label{display:block;font:500 13px var(--f-display);margin:0 0 12px}
+.demo input,.demo textarea{display:block;width:100%;margin-top:5px;font:15px var(--f-body);padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
+.demo input:focus,.demo textarea:focus{outline:2px solid var(--accent);border-color:var(--accent)}
+.demo textarea{min-height:96px;resize:vertical}
+.demo .foot{display:flex;justify-content:flex-end;gap:10px;margin-top:6px}
+.btn.ghost{border:1px solid var(--line);background:transparent;color:var(--fg)}
+.demo .done{padding:28px 24px;text-align:center}
+.demo .done p{color:var(--muted)}
+@media (max-width:520px){.demo .row{grid-template-columns:1fr}}
 footer{margin-top:56px;background:var(--brand-deep);color:#D6D6D2;padding:32px 0;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 footer a{color:#F7B866}
@@ -90,8 +108,7 @@ footer a{color:#F7B866}
     </a>
     <nav aria-label="Navigation">
       <a href="#plateformes">Plateformes</a>
-      <a href="https://cegitgroup.com">Site du CEGIT</a>
-      <a href="https://github.com/cegitgroup">GitHub</a>
+      <a href="https://cegitgroup.com/fr">Site web</a>
     </nav>
   </div>
 </header>
@@ -125,8 +142,7 @@ footer a{color:#F7B866}
         <div class="tag">Santé</div>
         <p>Atlas cartocentré de la santé au Sénégal : structures de soins, pyramide sanitaire, déserts médicaux, accessibilité et aide à l'implantation.</p>
         <div class="actions">
-          <a class="btn primary" href="https://cegitgroup.github.io/C-Health/">Ouvrir la démo</a>
-          <a class="btn ghost" href="https://github.com/cegitgroup/C-Health">Dépôt</a>
+          <button type="button" class="btn primary" data-demo>Voir la démo</button>
         </div>
       </article>
       <article class="card">
@@ -134,8 +150,7 @@ footer a{color:#F7B866}
         <div class="tag">Sécurité routière</div>
         <p>Observatoire national de la sécurité routière, inspiré de l'ONISR : accidentalité, zones à risque, indicateurs et rapports pour l'ensemble des acteurs de la route.</p>
         <div class="actions">
-          <a class="btn primary" href="https://cegitgroup.github.io/yoonwuwoor/">Ouvrir la démo</a>
-          <a class="btn ghost" href="https://github.com/cegitgroup/yoonwuwoor">Dépôt</a>
+          <button type="button" class="btn primary" data-demo>Voir la démo</button>
         </div>
       </article>
       <article class="card">
@@ -143,8 +158,7 @@ footer a{color:#F7B866}
         <div class="tag">Entrepreneuriat des jeunes</div>
         <p>Atlas de l'entrepreneuriat jeune : guichet d'orientation vers les structures d'appui et tableau de pilotage territorial de la formalisation.</p>
         <div class="actions">
-          <a class="btn primary" href="https://cegitgroup.github.io/Defar/">Ouvrir la démo</a>
-          <a class="btn ghost" href="https://github.com/cegitgroup/Defar">Dépôt</a>
+          <button type="button" class="btn primary" data-demo>Voir la démo</button>
         </div>
       </article>
       <article class="card">
@@ -152,8 +166,7 @@ footer a{color:#F7B866}
         <div class="tag">Patrimoine bâti de l'État</div>
         <p>Inventaire cartographique, suivi et valorisation du patrimoine bâti de l'État, au Sénégal et à l'étranger : affectations, titres, occupants, contentieux.</p>
         <div class="actions">
-          <a class="btn primary" href="https://cegitgroup.github.io/patribati/">Ouvrir la démo</a>
-          <a class="btn ghost" href="https://github.com/cegitgroup/patribati">Dépôt</a>
+          <button type="button" class="btn primary" data-demo>Voir la démo</button>
         </div>
       </article>
     </div>
@@ -168,8 +181,7 @@ footer a{color:#F7B866}
         <div class="tag">Commune de Golf Sud, Guédiawaye</div>
         <p>Portail communal : démarches, actualités, équipements de proximité sur carte, informations pratiques et vigilance météo.</p>
         <div class="actions">
-          <a class="btn primary" href="https://cegitgroup.github.io/Golf-Sud/">Ouvrir la démo</a>
-          <a class="btn ghost" href="https://github.com/cegitgroup/Golf-Sud">Dépôt</a>
+          <button type="button" class="btn primary" data-demo>Voir la démo</button>
         </div>
       </article>
       <article class="card">
@@ -177,8 +189,7 @@ footer a{color:#F7B866}
         <div class="tag">Commune de Coki / Koki, Louga</div>
         <p>Site de la commune : accès directs, démarches les plus demandées, agenda, chiffres clés, projets et carte du territoire.</p>
         <div class="actions">
-          <a class="btn primary" href="https://cegitgroup.github.io/koki-ville/">Ouvrir la démo</a>
-          <a class="btn ghost" href="https://github.com/cegitgroup/koki-ville">Dépôt</a>
+          <button type="button" class="btn primary" data-demo>Voir la démo</button>
         </div>
       </article>
     </div>
@@ -193,8 +204,7 @@ footer a{color:#F7B866}
         <div class="tag">Stratégie politique</div>
         <p>Poste de pilotage territorial des partis et coalitions : voir le territoire, organiser le maillage, prioriser l'action.</p>
         <div class="actions">
-          <a class="btn primary" href="https://cegitgroup.github.io/poliscope/">Ouvrir la démo</a>
-          <a class="btn ghost" href="https://github.com/cegitgroup/poliscope">Dépôt</a>
+          <button type="button" class="btn primary" data-demo>Voir la démo</button>
         </div>
       </article>
       <article class="card">
@@ -202,8 +212,7 @@ footer a{color:#F7B866}
         <div class="tag">Parlons de nos Territoires</div>
         <p>Plateforme de dialogue, de connaissances et de réseaux pour les acteurs territoriaux du Sénégal : ingénierie territoriale, numérique, géomatique.</p>
         <div class="actions">
-          <a class="btn primary" href="https://cegitgroup.github.io/pdnt/">Ouvrir la démo</a>
-          <a class="btn ghost" href="https://github.com/cegitgroup/pdnt">Dépôt</a>
+          <button type="button" class="btn primary" data-demo>Voir la démo</button>
         </div>
       </article>
       <article class="card">
@@ -211,8 +220,7 @@ footer a{color:#F7B866}
         <div class="tag">Talents de la diaspora · partenariat RISCE</div>
         <p>Carte des talents et des entrepreneurs de la diaspora sénégalaise, pour trouver le bon profil au bon endroit.</p>
         <div class="actions">
-          <a class="btn primary" href="https://cegitgroup.github.io/Atlas-des-Talents/">Ouvrir la démo</a>
-          <a class="btn ghost" href="https://github.com/cegitgroup/Atlas-des-Talents">Dépôt</a>
+          <button type="button" class="btn primary" data-demo>Voir la démo</button>
         </div>
       </article>
     </div>
@@ -227,8 +235,7 @@ footer a{color:#F7B866}
         <div class="tag">Portail développeurs</div>
         <p>Services REST documentés pour localiser, enrichir et analyser les données territoriales : géocodage, adresses, itinéraires, limites administratives, risques…</p>
         <div class="actions">
-          <a class="btn primary" href="https://cegitgroup.github.io/api-cegit/">Ouvrir le portail</a>
-          <a class="btn ghost" href="https://github.com/cegitgroup/api-cegit">Dépôt</a>
+          <button type="button" class="btn primary" data-demo>Voir la démo</button>
         </div>
       </article>
     </div>
@@ -237,10 +244,35 @@ footer a{color:#F7B866}
   <p class="note"><strong>CEGIT</strong>, une ingénierie territoriale combinée à des solutions digitales et géospatiales innovantes pour le développement.</p>
 </main>
 
+
+<dialog class="demo" id="demo">
+  <div class="demo-head">
+    <div class="kicker">Demande de démonstration</div>
+    <h2 id="demo-title">Plateforme</h2>
+  </div>
+  <form id="demo-form">
+    <div class="row">
+      <label>Prénom<input name="prenom" required autocomplete="given-name"></label>
+      <label>Nom<input name="nom" required autocomplete="family-name"></label>
+    </div>
+    <label>Numéro de téléphone<input name="telephone" type="tel" required autocomplete="tel" placeholder="+221 …"></label>
+    <label>Votre projet en quelques lignes<textarea name="projet" required placeholder="Structure, territoire, besoin…"></textarea></label>
+    <div class="foot">
+      <button type="button" class="btn ghost" data-close>Annuler</button>
+      <button type="submit" class="btn primary">Envoyer la demande</button>
+    </div>
+  </form>
+  <div class="done" id="demo-done" hidden>
+    <h2>Merci !</h2>
+    <p>Votre demande est prête. L'équipe CEGIT vous recontactera pour organiser la démonstration.</p>
+    <button type="button" class="btn primary" data-close>Fermer</button>
+  </div>
+</dialog>
+
 <footer>
   <div class="wrap">
     <div>© <span id="y">2026</span> CEGIT · Centre d'Expertise en Géomatique et Ingénierie Territoriale</div>
-    <div><a href="https://cegitgroup.com">cegitgroup.com</a> · <a href="mailto:developpement@cegitgroup.com">developpement@cegitgroup.com</a></div>
+    <div><a href="https://cegitgroup.com">cegitgroup.com</a> · <a href="mailto:contact@cegitgroup.com">contact@cegitgroup.com</a></div>
   </div>
 </footer>
 
@@ -253,6 +285,35 @@ buttons.forEach(b => b.addEventListener('click', () => {
   document.querySelectorAll('section.group').forEach(s =>
     s.classList.toggle('hidden', f !== 'all' && s.dataset.group !== f));
 }));
+
+// Demande de démo : adresse de réception et, plus tard, service d'envoi de formulaires.
+const CONTACT = 'contact@cegitgroup.com';
+const FORM_ENDPOINT = ''; // ex. https://formspree.io/f/xxxx : envoi direct sans logiciel de messagerie
+const dlg = document.getElementById('demo'), form = document.getElementById('demo-form'), done = document.getElementById('demo-done');
+let platform = '';
+document.querySelectorAll('[data-demo]').forEach(b => b.addEventListener('click', () => {
+  platform = b.closest('.card').querySelector('h3').firstChild.textContent.trim();
+  document.getElementById('demo-title').textContent = platform;
+  form.reset(); form.hidden = false; done.hidden = true; dlg.showModal();
+}));
+dlg.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => dlg.close()));
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(form));
+  const subject = 'Demande de démo : ' + platform;
+  const body = `Plateforme : ${platform}\nPrénom : ${d.prenom}\nNom : ${d.nom}\nTéléphone : ${d.telephone}\n\nProjet :\n${d.projet}`;
+  if (FORM_ENDPOINT) {
+    try {
+      const r = await fetch(FORM_ENDPOINT, {method:'POST', headers:{'Accept':'application/json','Content-Type':'application/json'},
+        body: JSON.stringify({plateforme: platform, ...d, _subject: subject})});
+      if (!r.ok) throw 0;
+    } catch { location.href = `mailto:${CONTACT}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`; }
+  } else {
+    location.href = `mailto:${CONTACT}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  }
+  form.hidden = true; done.hidden = false;
+});
 </script>
 </body>
 </html>
