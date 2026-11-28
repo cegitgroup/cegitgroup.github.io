@@ -30,7 +30,7 @@ a{color:var(--accent-ink)}
 header.top{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--fg)}
-.brand img{height:36px;width:auto;display:block}
+.brand img{height:34px;width:auto;display:block}
 .wordmark{font:700 22px/1 var(--f-display);letter-spacing:.04em}
 .wordmark span{color:var(--accent)}
 nav a{font:500 15px var(--f-display);color:var(--muted);text-decoration:none;margin-left:20px}
@@ -73,7 +73,7 @@ section.group > p{color:var(--muted);margin:0 0 18px}
   background:var(--accent-soft);color:var(--accent-ink);padding:2px 8px;border-radius:4px;margin-left:8px;vertical-align:middle}
 .hidden{display:none}
 
-.note{margin:44px 0 0;padding:18px 20px;background:var(--soft);border-radius:var(--r);color:var(--muted);font-size:14px}
+.note{margin:44px 0 0;padding:22px 24px;background:var(--soft);border-left:4px solid var(--accent);border-radius:var(--r);color:var(--fg);font:500 18px/1.5 var(--f-display);text-align:center}
 
 footer{margin-top:56px;background:var(--brand-deep);color:#D6D6D2;padding:32px 0;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
@@ -86,9 +86,7 @@ footer a{color:#F7B866}
 <header class="top">
   <div class="wrap">
     <a class="brand" href="https://cegitgroup.com" aria-label="CEGIT, site officiel">
-      <!-- Pour afficher le logo officiel : déposer le fichier dans assets/logo-cegit.png -->
-      <img src="assets/logo-cegit.png" alt="CEGIT" onerror="this.remove()">
-      <span class="wordmark">CEG<span>IT</span></span>
+      <img src="assets/logo-cegit.png" alt="CEGIT">
     </a>
     <nav aria-label="Navigation">
       <a href="#plateformes">Plateformes</a>
@@ -236,7 +234,7 @@ footer a{color:#F7B866}
     </div>
   </section>
 
-  <p class="note">Ces plateformes sont des démonstrateurs conçus par le CEGIT. Sauf mention contraire, les données qu'elles présentent sont fictives ou simulées à des fins d'illustration, et elles n'émanent pas des institutions auxquelles elles sont destinées.</p>
+  <p class="note"><strong>CEGIT</strong>, une ingénierie territoriale combinée à des solutions digitales et géospatiales innovantes pour le développement.</p>
 </main>
 
 <footer>
