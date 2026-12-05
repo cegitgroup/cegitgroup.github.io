@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F39200">
+  <title>CegitFlux · Vos besoins en transport et logistique</title>
+  <meta name="description" content="Répondez en deux minutes : le CEGIT vous propose une démonstration de CegitFlux adaptée à votre activité.">
+  <link rel="icon" href="assets/favicon-cegitflux.png" type="image/png">
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Ubuntu:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--accent:#F39200;--accent-strong:#D46F00;--soft:#FDEBD3;--brand:#3C3C3B;--fg:#2B2B2A;--muted:#5A5A57;--line:#E2E2DE;--bg:#F6F6F4}
+    *{box-sizing:border-box}
+    body{margin:0;font:16px/1.5 "Open Sans",system-ui,sans-serif;color:var(--fg);background:var(--bg);min-height:100vh;display:flex;flex-direction:column}
+    h1,h2{font-family:"Ubuntu",system-ui,sans-serif;line-height:1.2;margin:0}
+    button{font:inherit;cursor:pointer}
+    :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+    [hidden]{display:none!important}
+    header{background:var(--accent);padding:12px 18px;display:flex;align-items:center;gap:10px}
+    header img{height:30px}
+    header span{font-family:"Ubuntu",sans-serif;font-weight:700;font-size:22px;color:var(--brand);border-left:2px solid rgba(255,255,255,.6);padding-left:9px}
+    .hero{background:var(--brand);color:#fff;text-align:center;padding:34px 18px 70px}
+    .hero h1{font-size:clamp(22px,5vw,32px)}
+    .hero p{margin:10px auto 0;max-width:620px;font-style:italic;color:#F1F1EF}
+    main{flex:1;width:100%;max-width:640px;margin:-46px auto 0;padding:0 14px 30px}
+    .box{background:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.10);padding:24px 20px}
+    .progress{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+    .bar{flex:1;height:8px;border-radius:4px;background:#ECECEA;overflow:hidden}
+    .bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+    .pct{font-weight:700;color:var(--accent-strong);min-width:44px;text-align:right}
+    h2{font-size:clamp(20px,4.6vw,26px);color:var(--brand);margin-bottom:6px}
+    .hint{color:var(--muted);font-size:14px;margin:0 0 16px}
+    .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .cards.one{grid-template-columns:1fr}
+    .card{position:relative;border:2px solid var(--line);background:#fff;border-radius:12px;padding:16px 12px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font-weight:700;color:var(--brand);transition:border-color .15s,background .15s}
+    .cards.one .card{flex-direction:row;justify-content:flex-start;text-align:left;padding:14px 16px;font-weight:600}
+    .card svg{width:46px;height:46px;fill:none;stroke:var(--accent-strong);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+    .card .tick{width:24px;height:24px;border:2px solid var(--brand);border-radius:50%;flex:none;display:grid;place-items:center}
+    .card.multi .tick{border-radius:6px}
+    .card[aria-pressed="true"]{border-color:var(--accent);background:var(--soft)}
+    .card[aria-pressed="true"] .tick{background:var(--accent);border-color:var(--accent)}
+    .card[aria-pressed="true"] .tick::after{content:"";width:7px;height:12px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+    label.f{display:block;margin-bottom:12px}
+    label.f span{display:block;font-weight:600;font-size:14px;margin-bottom:4px}
+    input[type=text],input[type=email],input[type=tel],select{width:100%;font:inherit;font-size:17px;padding:13px 14px;border:2px solid var(--line);border-radius:10px;background:#fff}
+    input:focus,select:focus{border-color:var(--accent);outline:0}
+    .consent{display:flex;gap:12px;align-items:flex-start;font-size:14px;margin:6px 0 4px}
+    .consent input{width:22px;height:22px;accent-color:var(--accent);flex:none;margin-top:2px}
+    .nav{display:flex;gap:12px;margin-top:22px}
+    .back{width:58px;border:2px solid var(--brand);background:#fff;color:var(--brand);border-radius:10px;font-size:22px}
+    .next{flex:1;border:0;background:var(--accent);color:#2B2B2A;border-radius:10px;padding:15px;font-size:18px;font-weight:700}
+    .next:hover{background:var(--accent-strong)}
+    .next[disabled]{opacity:.5;cursor:not-allowed}
+    .legal{margin-top:18px;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:12.5px;color:var(--muted);display:flex;gap:10px}
+    .err{color:#B3261E;font-size:14px;margin-top:10px}
+    .done{text-align:center;padding:16px 4px}
+    .done .ok{width:70px;height:70px;border-radius:50%;background:var(--accent);display:grid;place-items:center;margin:0 auto 14px}
+    .done .ok::after{content:"";width:18px;height:32px;border:solid #fff;border-width:0 6px 6px 0;transform:rotate(45deg) translate(-3px,-3px)}
+    .done a{color:var(--accent-strong);font-weight:700}
+    footer{text-align:center;font-size:12.5px;color:var(--muted);padding:14px}
+    footer a{color:var(--muted)}
+    @media (max-width:420px){.cards{gap:9px}.card{padding:13px 8px;font-size:14px}.card svg{width:40px;height:40px}}
+  </style>
+</head>
+<body>
+  <header>
+    <img src="assets/logo-cegit-blanc.png" alt="CEGIT">
+    <span>Flux</span>
+  </header>
+  <section class="hero">
+    <h1>Itinéraires, tournées et suivi de flotte, pensés pour le Sénégal</h1>
+    <p>Répondez en deux minutes : nous vous préparons une démonstration de CegitFlux sur vos propres trajets.</p>
+  </section>
+
+  <main>
+    <form class="box" id="form" novalidate>
+      <div class="progress" aria-hidden="true"><div class="bar"><i id="bar"></i></div><span class="pct" id="pct">0 %</span></div>
+      <div id="step"></div>
+      <p class="err" id="err" role="alert" hidden></p>
+      <div class="nav" id="nav">
+        <button type="button" class="back" id="back" aria-label="Question précédente">←</button>
+        <button type="button" class="next" id="next">Suivant</button>
+      </div>
+      <div class="legal" id="legal" hidden>
+        <span aria-hidden="true">🔒</span>
+        <span>Vos réponses sont envoyées au CEGIT (Centre d'Expertise en Géomatique et Ingénierie Territoriale), qui les utilise uniquement pour vous recontacter au sujet de CegitFlux. Elles ne sont ni vendues ni cédées. Conformément à la loi sénégalaise n° 2008-12 sur la protection des données personnelles, vous pouvez y accéder, les faire rectifier ou supprimer en écrivant à contact@cegitgroup.com.</span>
+      </div>
+    </form>
+  </main>
+  <footer>© CEGIT · <a href="https://cegitgroup.com/fr" target="_blank" rel="noopener">cegitgroup.com</a> · <a href="./">nos solutions</a></footer>
+
+<script>
+const WEB3FORMS_KEY = "c4a27156-ef6a-4237-8b92-9675995a97b3"; // même clé que la vitrine : réponses reçues sur contact@cegitgroup.com
+const I = {
+  colis: '<rect x="8" y="14" width="22" height="18" rx="2"/><path d="M30 20h6l4 5v7H30"/><circle cx="14" cy="34" r="3"/><circle cx="35" cy="34" r="3"/>',
+  camion: '<rect x="4" y="12" width="26" height="18" rx="2"/><path d="M30 17h8l6 7v6H30"/><circle cx="11" cy="33" r="3.5"/><circle cx="37" cy="33" r="3.5"/>',
+  bus: '<rect x="9" y="6" width="30" height="30" rx="4"/><path d="M9 22h30M15 36v4M33 36v4"/><circle cx="16" cy="29" r="2"/><circle cx="32" cy="29" r="2"/>',
+  inst: '<path d="M6 18 24 8l18 10"/><path d="M10 18v16M18 18v16M30 18v16M38 18v16M6 38h36"/>',
+  etude: '<circle cx="21" cy="21" r="11"/><path d="m29 29 10 10M16 21h10M21 16v10"/>',
+  autre: '<circle cx="12" cy="24" r="3"/><circle cx="24" cy="24" r="3"/><circle cx="36" cy="24" r="3"/>',
+  moto: '<circle cx="11" cy="32" r="6"/><circle cx="37" cy="32" r="6"/><path d="M11 32h12l6-12h7M27 14h6l4 10"/>',
+  voiture: '<path d="M8 30v-7l5-9h22l5 9v7"/><path d="M5 30h38v5H5z"/><circle cx="14" cy="35" r="3"/><circle cx="34" cy="35" r="3"/>',
+  van: '<path d="M5 14h26l10 10v10H5z"/><path d="M31 14v10h10"/><circle cx="13" cy="35" r="3.5"/><circle cx="33" cy="35" r="3.5"/>',
+  oui: '<rect x="10" y="12" width="28" height="22" rx="3"/><path d="m17 23 5 5 9-10"/>',
+  non: '<rect x="10" y="12" width="28" height="22" rx="3"/><path d="m18 18 12 12M30 18 18 30"/>'
+};
+const svg = k => `<svg viewBox="0 0 48 48" aria-hidden="true">${I[k] || ""}</svg>`;
+
+// Questions : type "choix" (une réponse), "multi" (plusieurs), "champs" (saisie)
+const STEPS = [
+  { id: "secteur", type: "choix", q: "Quel est votre secteur d'activité ?", items: [
+    ["colis", "Livraison (colis, courrier, repas)"], ["camion", "Transport de marchandises"], ["bus", "Transport de personnes"],
+    ["inst", "Institution, collectivité"], ["etude", "Études, géomarketing"], ["autre", "Autre"]] },
+  { id: "flotte", type: "choix", q: "Gérez-vous une flotte de véhicules ?", items: [["oui", "Oui"], ["non", "Non"]] },
+  { id: "taille", type: "choix", one: true, q: "Combien de véhicules compte votre flotte ?", si: r => r.flotte === "Oui",
+    items: [["", "1 à 4 véhicules"], ["", "5 à 19 véhicules"], ["", "20 à 49 véhicules"], ["", "50 à 99 véhicules"], ["", "100 véhicules et plus"]] },
+  { id: "vehicules", type: "multi", q: "Quels types de véhicules ?", hint: "Plusieurs réponses possibles.", si: r => r.flotte === "Oui",
+    items: [["moto", "Motos, scooters"], ["voiture", "Voitures"], ["van", "Camionnettes, vans"], ["camion", "Camions"], ["bus", "Bus, minibus, cars"], ["autre", "Autre"]] },
+  { id: "gps", type: "choix", one: true, q: "Vos véhicules sont-ils équipés de GPS ?", si: r => r.flotte === "Oui",
+    items: [["", "Oui, tous"], ["", "Oui, une partie"], ["", "Non, pas encore"], ["", "Je ne sais pas"]] },
+  { id: "besoins", type: "multi", one: true, q: "Qu'attendez-vous de CegitFlux ?", hint: "Plusieurs réponses possibles.",
+    items: [["", "Calculer des itinéraires adaptés à mes véhicules"], ["", "Optimiser mes tournées de livraison"], ["", "Suivre mes véhicules en temps réel"],
+      ["", "Trouver les ressources les plus proches"], ["", "Mesurer l'accessibilité, les zones de chalandise"], ["", "Exploiter les données du transport collectif"]] },
+  { id: "entreprise", type: "champs", q: "Quelle est votre structure ?", fields: [
+    ["entreprise", "Nom de l'entreprise ou de la structure", "text", true], ["ville", "Ville", "text", false]] },
+  { id: "contact", type: "champs", q: "Comment vous joindre ?", fields: [
+    ["prenom", "Prénom", "text", true], ["nom", "Nom", "text", true], ["email", "E-mail", "email", true],
+    ["telephone", "Téléphone (WhatsApp de préférence)", "tel", true]], consent: true }
+];
+
+const R = {}; let pos = 0;
+const $ = s => document.querySelector(s);
+const visibles = () => STEPS.filter(s => !s.si || s.si(R));
+
+function render() {
+  const steps = visibles(), s = steps[pos];
+  const pct = Math.round(pos / steps.length * 100);
+  $("#bar").style.width = pct + "%"; $("#pct").textContent = pct + " %";
+  $("#err").hidden = true;
+  $("#back").style.visibility = pos ? "visible" : "hidden";
+  $("#legal").hidden = !s.consent;
+  const last = pos === steps.length - 1;
+  $("#next").textContent = last ? "Demander ma démonstration" : "Suivant";
+  let h = `<h2>${s.q}</h2>${s.hint ? `<p class="hint">${s.hint}</p>` : '<p class="hint"></p>'}`;
+  if (s.type === "choix" || s.type === "multi") {
+    const cur = R[s.id];
+    h += `<div class="cards ${s.one ? "one" : ""}">` + s.items.map(([ic, lib]) => {
+      const on = s.type === "multi" ? (cur || []).includes(lib) : cur === lib;
+      return `<button type="button" class="card ${s.type === "multi" ? "multi" : ""}" data-v="${lib}" aria-pressed="${on}">
+        ${!s.one && ic ? svg(ic) : ""}${s.one ? '<span class="tick"></span>' : ""}<span>${lib}</span>${!s.one ? '<span class="tick"></span>' : ""}</button>`;
+    }).join("") + "</div>";
+  } else {
+    h += s.fields.map(([k, lib, t, req]) => `<label class="f"><span>${lib}${req ? "" : " (facultatif)"}</span>
+      <input type="${t}" name="${k}" value="${(R[k] || "").replace(/"/g, "&quot;")}" ${t === "tel" ? 'inputmode="tel" placeholder="+221 …"' : ""} ${t === "email" ? 'autocomplete="email"' : ""} ${req ? "required" : ""}></label>`).join("");
+    if (s.consent) h += `<label class="consent"><input type="checkbox" id="ok" ${R.consentement ? "checked" : ""}>
+      <span>J'accepte que le CEGIT utilise ces informations pour me contacter et me proposer une démonstration de CegitFlux.</span></label>`;
+  }
+  $("#step").innerHTML = h;
+  document.querySelectorAll(".card").forEach(c => c.addEventListener("click", () => {
+    const v = c.dataset.v;
+    if (s.type === "multi") {
+      const a = new Set(R[s.id] || []); a.has(v) ? a.delete(v) : a.add(v); R[s.id] = [...a];
+      c.setAttribute("aria-pressed", a.has(v));
+    } else {
+      R[s.id] = v;
+      document.querySelectorAll(".card").forEach(x => x.setAttribute("aria-pressed", x === c));
+      setTimeout(next, 180); // une seule réponse : on passe à la suite
+    }
+  }));
+  const first = document.querySelector("#step input"); if (first && window.innerWidth > 700) first.focus();
+}
+
+function save() {
+  document.querySelectorAll("#step input[name]").forEach(i => { R[i.name] = i.value.trim(); });
+  const ok = document.querySelector("#ok"); if (ok) R.consentement = ok.checked;
+}
+function check(s) {
+  if (s.type === "choix" && !R[s.id]) return "Choisissez une réponse.";
+  if (s.type === "multi" && !(R[s.id] || []).length) return "Choisissez au moins une réponse.";
+  if (s.type === "champs") {
+    for (const [k, lib, t, req] of s.fields) {
+      if (req && !R[k]) return `Renseignez : ${lib.toLowerCase()}.`;
+      if (t === "email" && R[k] && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(R[k])) return "Adresse e-mail invalide.";
+      if (t === "tel" && R[k] && R[k].replace(/\D/g, "").length < 8) return "Numéro de téléphone invalide.";
+    }
+    if (s.consent && !R.consentement) return "Cochez la case d'accord pour être recontacté.";
+  }
+  return null;
+}
+async function next() {
+  save();
+  const steps = visibles(), s = steps[pos], e = check(s);
+  if (e) { $("#err").textContent = e; $("#err").hidden = false; return; }
+  if (pos < steps.length - 1) { pos++; render(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+  await send();
+}
+async function send() {
+  const btn = $("#next"); btn.disabled = true; btn.textContent = "Envoi…";
+  const lignes = visibles().filter(s => s.type !== "champs").map(s => `${s.q} ${Array.isArray(R[s.id]) ? R[s.id].join(", ") : R[s.id]}`);
+  const corps = {
+    access_key: WEB3FORMS_KEY,
+    subject: `Enquête CegitFlux · ${R.entreprise}`,
+    from_name: "Enquête CegitFlux",
+    name: `${R.prenom} ${R.nom}`, email: R.email, telephone: R.telephone,
+    entreprise: R.entreprise, ville: R.ville || "", secteur: R.secteur, flotte: R.flotte,
+    taille_flotte: R.taille || "", vehicules: (R.vehicules || []).join(", "), gps: R.gps || "", besoins: (R.besoins || []).join(", "),
+    message: lignes.join("\n"), botcheck: ""
+  };
+  try {
+    const r = await fetch("https://api.web3forms.com/submit", { method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(corps) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || j.success === false) throw new Error(j.message || "Envoi impossible");
+    $("#bar").style.width = "100%"; $("#pct").textContent = "100 %";
+    $("#nav").hidden = true; $("#legal").hidden = true; $("#err").hidden = true;
+    $("#step").innerHTML = `<div class="done"><div class="ok"></div><h2>Merci ${R.prenom} !</h2>
+      <p>Nous avons bien reçu vos réponses. L'équipe du CEGIT vous recontacte rapidement pour organiser une démonstration de CegitFlux sur vos propres trajets.</p>
+      <p><a href="./">Découvrir nos autres solutions</a></p></div>`;
+  } catch (e) {
+    btn.disabled = false; btn.textContent = "Réessayer l'envoi";
+    $("#err").textContent = "L'envoi n'a pas abouti. Vérifiez votre connexion et réessayez, ou écrivez-nous à contact@cegitgroup.com.";
+    $("#err").hidden = false;
+  }
+}
+$("#next").addEventListener("click", next);
+$("#back").addEventListener("click", () => { save(); if (pos) { pos--; render(); } });
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.tagName === "INPUT" && e.target.type !== "checkbox") { e.preventDefault(); next(); } });
+render();
+</script>
+</body>
+</html>
