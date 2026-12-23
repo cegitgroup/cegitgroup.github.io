@@ -94,10 +94,16 @@ dialog.demo::backdrop{background:rgba(20,20,19,.6)}
 .demo .done{padding:28px 24px;text-align:center}
 .demo .done p{color:var(--muted)}
 @media (max-width:520px){.demo .row{grid-template-columns:1fr}}
+/* Connexion */
+.nav-login{font:500 14px var(--f-display);margin-left:20px;padding:7px 14px;border-radius:8px;border:1px solid var(--accent);background:transparent;color:var(--accent-strong);cursor:pointer}
+.nav-login:hover{background:var(--accent);color:#fff}
+.nav-user{font:500 14px var(--f-display);color:var(--muted);margin-left:20px}
+.nav-link{font:inherit;border:0;background:none;color:var(--accent-strong);cursor:pointer;padding:0;text-decoration:underline}
+.card.privee{border-top-color:var(--brand)}
 footer{margin-top:56px;background:var(--brand-deep);color:#D6D6D2;padding:32px 0;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 footer a{color:#F7B866}
-@media (max-width:640px){nav{display:none}.hero{padding:52px 0 44px}}
+@media (max-width:640px){nav a{display:none}.nav-login,.nav-user{margin-left:0}.hero{padding:52px 0 44px}}
 </style>
 </head>
 <body>
@@ -110,6 +116,8 @@ footer a{color:#F7B866}
     <nav aria-label="Navigation">
       <a href="#plateformes">Plateformes</a>
       <a href="https://cegitgroup.com/fr">Site web</a>
+      <button type="button" class="nav-login" id="btn-connexion">Connexion</button>
+      <span class="nav-user" id="nav-user" hidden><span id="nav-user-nom"></span> · <button type="button" class="nav-link" id="btn-deconnexion">Déconnexion</button></span>
     </nav>
   </div>
 </header>
@@ -236,15 +244,6 @@ footer a{color:#F7B866}
     <p>Plateformes de dialogue, de mise en réseau et d'organisation des acteurs.</p>
     <div class="grid">
       <article class="card">
-        <h3>PoliScope <span class="badge">Prototype</span></h3>
-        <div class="tag">Stratégie politique</div>
-        <p>Poste de pilotage territorial des partis et coalitions : voir le territoire, organiser le maillage, prioriser l'action.</p>
-        <div class="actions">
-          <button type="button" class="btn primary" data-demo>Demander une démo</button>
-          <a class="btn ghost" href="https://poliscope.pages.dev/" target="_blank" rel="noopener">Se connecter</a>
-        </div>
-      </article>
-      <article class="card">
         <h3>PDNT <span class="badge">Prototype</span></h3>
         <div class="tag">Parlons de nos Territoires</div>
         <p>Plateforme de dialogue, de connaissances et de réseaux pour les acteurs territoriaux du Sénégal : ingénierie territoriale, numérique, géomatique.</p>
@@ -269,16 +268,6 @@ footer a{color:#F7B866}
     <h2>Transports, logistique et mobilité</h2>
     <p>Calculer, comparer et optimiser les déplacements de personnes et de marchandises.</p>
     <div class="grid">
-      <article class="card">
-        <h3>CegitFlux <span class="badge">Prototype</span></h3>
-        <div class="tag">Transport · logistique · livraison</div>
-        <p>Partout au Sénégal : itinéraires par profil de véhicule (poids lourd, bus, deux-roues, urgence…), isochrones, ressources les plus proches, matrices origine-destination, tournées de livraison et suivi en temps réel des flottes.</p>
-        <div class="actions">
-          <button type="button" class="btn primary" data-demo>Demander une démo</button>
-          <a class="btn ghost" href="https://cegitflux.pages.dev/" target="_blank" rel="noopener">Se connecter</a>
-          <a class="btn ghost" href="enquete-cegitflux.html">Répondre à l'enquête</a>
-        </div>
-      </article>
       <article class="card">
         <h3>CETUD Mobility Data <span class="badge">Prototype</span></h3>
         <div class="tag">Mobilité urbaine · Dakar</div>
@@ -311,15 +300,6 @@ footer a{color:#F7B866}
         <div class="actions">
           <button type="button" class="btn primary" data-demo>Demander une démo</button>
           <a class="btn ghost" href="https://atlas-investissement.pages.dev/" target="_blank" rel="noopener">Se connecter</a>
-        </div>
-      </article>
-      <article class="card">
-        <h3>CegitImmo <span class="badge">Prototype</span></h3>
-        <div class="tag">Immobilier · foncier</div>
-        <p>L'immobilier cartographié pour les agences, promoteurs et acheteurs : annonces sur la carte, import des publications Facebook et WhatsApp, géocodage d'adresses, statut foncier, observatoire des prix et localisateur d'agences.</p>
-        <div class="actions">
-          <button type="button" class="btn primary" data-demo>Demander une démo</button>
-          <a class="btn ghost" href="https://cegitimmo.pages.dev/" target="_blank" rel="noopener">Se connecter</a>
         </div>
       </article>
       <article class="card">
@@ -380,6 +360,22 @@ footer a{color:#F7B866}
   </div>
 </dialog>
 
+<dialog class="demo" id="connexion">
+  <div class="demo-head">
+    <div class="kicker">Espace CEGIT</div>
+    <h2>Connexion</h2>
+  </div>
+  <form id="connexion-form">
+    <label>Identifiant<input name="identifiant" required autocomplete="username"></label>
+    <label>Mot de passe<input name="mdp" type="password" required autocomplete="current-password"></label>
+    <p class="err" id="connexion-erreur" hidden>Identifiant ou mot de passe incorrect.</p>
+    <div class="foot">
+      <button type="button" class="btn ghost" data-close>Annuler</button>
+      <button type="submit" class="btn primary">Se connecter</button>
+    </div>
+  </form>
+</dialog>
+
 <footer>
   <div class="wrap">
     <div>© <span id="y">2026</span> CEGIT · Centre d'Expertise en Géomatique et Ingénierie Territoriale</div>
@@ -403,11 +399,12 @@ const WEB3FORMS_KEY = 'c4a27156-ef6a-4237-8b92-9675995a97b3'; // clé d'accès W
 const dlg = document.getElementById('demo'), form = document.getElementById('demo-form'), done = document.getElementById('demo-done');
 let platform = '';
 const alertBox = document.getElementById('demo-error');
-document.querySelectorAll('[data-demo]').forEach(b => b.addEventListener('click', () => {
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-demo]'); if (!b) return;
   platform = b.closest('.card').querySelector('h3').firstChild.textContent.trim();
   document.getElementById('demo-title').textContent = platform;
   form.reset(); form.hidden = false; done.hidden = true; alertBox.hidden = true; dlg.showModal();
-}));
+});
 dlg.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => dlg.close()));
 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 form.addEventListener('submit', async e => {
@@ -433,6 +430,73 @@ form.addEventListener('submit', async e => {
   }
   form.hidden = true; done.hidden = false;
 });
+// ---------------------------------------------------------------------------
+// Connexion : les fiches privées (chiffrées dans assets/vignettes-privees.json)
+// ne s'affichent que pour le compte « admin ». Voir tools/vignettes_privees.py.
+// ---------------------------------------------------------------------------
+const b64d = t => Uint8Array.from(atob(t), c => c.charCodeAt(0));
+async function deriver(mdp, sel, iterations) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(mdp), 'PBKDF2', false, ['deriveBits']);
+  return new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: sel, iterations }, base, 256));
+}
+let PRIVE = null;
+async function chargerPrive() {
+  if (!PRIVE) PRIVE = await (await fetch('assets/vignettes-privees.json', { cache: 'no-store' })).json();
+  return PRIVE;
+}
+function afficherFiches(fiches) {
+  document.querySelectorAll('.card.privee').forEach(c => c.remove());
+  [...fiches].sort((a, b) => a.position - b.position).forEach(f => {
+    const grille = document.querySelector(`section.group[data-group="${f.group}"] .grid`);
+    if (!grille) return;
+    const tmp = document.createElement('div'); tmp.innerHTML = f.html.trim();
+    const carte = tmp.firstElementChild; carte.classList.add('privee');
+    grille.insertBefore(carte, grille.children[f.position] || null);
+  });
+}
+function etatConnexion(nom) {
+  document.getElementById('btn-connexion').hidden = !!nom;
+  document.getElementById('nav-user').hidden = !nom;
+  document.getElementById('nav-user-nom').textContent = nom || '';
+}
+async function connecter(identifiant, mdp) {
+  const p = await chargerPrive();
+  identifiant = identifiant.trim().toLowerCase();
+  if (identifiant === p.admin.identifiant) {
+    try {
+      const cle = await crypto.subtle.importKey('raw', await deriver(mdp, b64d(p.admin.sel), p.iterations), 'AES-GCM', false, ['decrypt']);
+      const clair = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64d(p.admin.iv) }, cle, b64d(p.admin.donnees));
+      const fiches = JSON.parse(new TextDecoder().decode(clair));
+      sessionStorage.setItem('cegit-session', JSON.stringify({ nom: 'admin', fiches }));
+      afficherFiches(fiches); etatConnexion('admin'); return true;
+    } catch { return false; }
+  }
+  if (identifiant === p.visiteur.identifiant) {
+    const emp = await deriver(mdp, b64d(p.visiteur.sel), p.iterations);
+    if (btoa(String.fromCharCode(...emp)) === p.visiteur.empreinte) {
+      sessionStorage.setItem('cegit-session', JSON.stringify({ nom: 'visiteur', fiches: [] }));
+      afficherFiches([]); etatConnexion('visiteur'); return true;
+    }
+  }
+  return false;
+}
+const dlgC = document.getElementById('connexion'), formC = document.getElementById('connexion-form'), errC = document.getElementById('connexion-erreur');
+document.getElementById('btn-connexion').addEventListener('click', () => { formC.reset(); errC.hidden = true; dlgC.showModal(); });
+dlgC.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => dlgC.close()));
+dlgC.addEventListener('click', e => { if (e.target === dlgC) dlgC.close(); });
+formC.addEventListener('submit', async e => {
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(formC));
+  const ok = await connecter(d.identifiant, d.mdp);
+  if (ok) dlgC.close(); else errC.hidden = false;
+});
+document.getElementById('btn-deconnexion').addEventListener('click', () => {
+  sessionStorage.removeItem('cegit-session'); afficherFiches([]); etatConnexion(null);
+});
+try {
+  const sess = JSON.parse(sessionStorage.getItem('cegit-session') || 'null');
+  if (sess) { afficherFiches(sess.fiches || []); etatConnexion(sess.nom); }
+} catch {}
 </script>
 </body>
 </html>
