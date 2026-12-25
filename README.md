@@ -9,7 +9,7 @@ Pour ajouter une plateforme : copier un bloc `<article class="card">` dans la se
 
 ## Fiches privées et connexion
 
-Certaines fiches (PoliScope, CegitFlux, CegitImmo) ne s'affichent qu'après connexion avec le compte `admin`.
+Certaines fiches ne s'affichent qu'après connexion avec le compte `admin`.
 Elles ne figurent pas dans `index.html` : elles sont chiffrées (AES-256-GCM, clé dérivée du mot de passe
 par PBKDF2-SHA256) dans `assets/vignettes-privees.json`. Le compte `visiteur` voit la même chose qu'un
 visiteur anonyme. Aucun mot de passe n'est écrit dans le dépôt.
