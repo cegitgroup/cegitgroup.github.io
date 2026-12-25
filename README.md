@@ -25,3 +25,9 @@ python tools/vignettes_privees.py chiffrer --nouveau-mot-de-passe-admin --nouvea
 
 Pour rendre une fiche privée : la retirer de `index.html`, l'ajouter au fichier local, puis `chiffrer`.
 Ce filtre ne gère que l'affichage de la vitrine : les démos restent protégées par Cloudflare Access.
+
+## Droits
+
+© 2026 CEGIT. Tous droits réservés. Projet initié par Bathie Ndiaye, cofondateur du CEGIT.
+Toute copie, modification ou réutilisation demande l'accord écrit du CEGIT : voir [LICENSE](LICENSE).
+Les composants et données de tiers gardent leurs propres licences.
