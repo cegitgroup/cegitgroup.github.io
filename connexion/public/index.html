@@ -46,7 +46,7 @@ const b64 = (o) => btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace
     const cible = plateformes.find((p) => p.id === vers);
     if (cible) {
       const ok = moi.role === 'admin' || moi.plateformes.includes(cible.id);
-      location.replace(ok ? cible.url : RESTREINT);
+      location.replace(ok ? cible.url : RESTREINT + '?source=connexion&p=' + encodeURIComponent(cible.id));
       return;
     }
     location.replace(VITRINE + '#cegit=' + b64(session));

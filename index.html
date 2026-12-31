@@ -498,13 +498,10 @@ document.getElementById('btn-deconnexion').addEventListener('click', (e) => {
 document.addEventListener('click', (e) => {
   const a = e.target.closest('a[data-plateforme]');
   if (!a) return;
-  const s = lireSession(), id = a.dataset.plateforme;
+  const id = a.dataset.plateforme;
   e.preventDefault();
-  let cible;
-  if (!s) cible = CONNEXION + '?vers=' + encodeURIComponent(id);
-  else if (s.role === 'admin' || (s.plateformes || []).includes(id)) cible = a.href;
-  else cible = 'acces-restreint.html';
-  window.open(cible, '_blank', 'noopener');
+  // Toujours via la page de connexion : elle relit les droits à jour (pas de code à ressaisir si la session est ouverte).
+  window.open(CONNEXION + '?vers=' + encodeURIComponent(id), '_blank', 'noopener');
 });
 </script>
 </body>
