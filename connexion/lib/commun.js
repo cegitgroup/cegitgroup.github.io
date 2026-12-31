@@ -14,7 +14,7 @@ let CERTS = null;
 
 // Vérifie le jeton signé par Cloudflare Access. Renvoie { email } ou { raison } (sans aucun secret).
 export async function identite(request, env) {
-  const equipe = (env.TEAM_DOMAIN || '').trim().replace(/^https?:\/\//, '').replace(/\/+$/, '');
+  let equipe = (env.TEAM_DOMAIN || '').trim().replace(/^https?:\/\//, '').replace(/\/+$/, '');
   const cookie = (request.headers.get('Cookie') || '').match(/(?:^|;\s*)CF_Authorization=([^;]+)/);
   const jeton = request.headers.get('Cf-Access-Jwt-Assertion') || (cookie && cookie[1]);
   if (!equipe) return { raison: 'variable TEAM_DOMAIN absente du projet Pages' };
@@ -22,9 +22,12 @@ export async function identite(request, env) {
   try {
     const [h, p, s] = jeton.split('.');
     const entete = partie(h), charge = partie(p);
+    const autorises = equipe.split(/[\s,]+/).filter(Boolean);
+    const emetteur = String(charge.iss || '').replace(/^https:\/\//, '');
+    if (autorises.length > 1) equipe = autorises.includes(emetteur) ? emetteur : autorises[0];
     if (!CERTS || CERTS.exp < Date.now() || CERTS.equipe !== equipe) {
       const r = await fetch(env.ACCESS_CERTS_URL || `https://${equipe}/cdn-cgi/access/certs`);
-      if (!r.ok) return { raison: `certificats introuvables pour ${equipe} (${r.status})` };
+      if (!r.ok) return { raison: `certificats introuvables pour ${equipe} (${r.status}) ; le jeton a été émis par ${charge.iss || '?'}` };
       CERTS = { cles: (await r.json()).keys || [], exp: Date.now() + 3600e3, equipe };
     }
     const jwk = CERTS.cles.find((k) => k.kid === entete.kid);
