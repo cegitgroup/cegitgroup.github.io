@@ -101,7 +101,9 @@ dialog.demo::backdrop{background:rgba(20,20,19,.6)}
 footer{margin-top:56px;background:var(--brand-deep);color:#D6D6D2;padding:32px 0;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 footer a{color:#F7B866}
-@media (max-width:640px){nav a{display:none}.hero{padding:52px 0 44px}}
+nav a.nav-login{padding:7px 14px;border-radius:8px;border:1px solid var(--accent);color:var(--accent-strong)}
+nav a.nav-login:hover{background:var(--accent);color:#fff}
+@media (max-width:640px){nav a:not(.nav-login){display:none}.hero{padding:52px 0 44px}}
 </style>
 </head>
 <body>
@@ -114,6 +116,7 @@ footer a{color:#F7B866}
     <nav aria-label="Navigation">
       <a href="#plateformes">Plateformes</a>
       <a href="https://cegitgroup.com/fr">Site web</a>
+      <a class="nav-login" href="gerer-acces.html">Connexion</a>
     </nav>
   </div>
 </header>
