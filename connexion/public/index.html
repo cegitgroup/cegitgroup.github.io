@@ -32,7 +32,7 @@ const b64 = (o) => btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace
   const params = new URLSearchParams(location.search);
   try {
     const [moi, plateformes] = await Promise.all([
-      fetch('/api/moi', { cache: 'no-store' }).then((r) => r.ok ? r.json() : Promise.reject(new Error('session'))),
+      fetch('/api/moi', { cache: 'no-store', credentials: 'include' }).then(async (r) => { const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.raison || j.erreur || ('erreur ' + r.status)); return j; }),
       fetch(VITRINE + 'assets/plateformes.json', { cache: 'no-store' }).then((r) => r.json()),
     ]);
     if (!moi.role) {
@@ -51,8 +51,10 @@ const b64 = (o) => btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace
     }
     location.replace(VITRINE + '#cegit=' + b64(session));
   } catch (e) {
+    // Retour discret sur la vitrine, qui affiche un court message (détail technique en infobulle).
+    if (!params.get('diag')) { location.replace(VITRINE + '#cegit-erreur=' + encodeURIComponent(e.message || 'inconnue')); return; }
     document.getElementById('titre').textContent = 'Connexion impossible';
-    document.getElementById('texte').textContent = "La connexion n'a pas pu être vérifiée. Réessayez dans un instant.";
+    document.getElementById('texte').textContent = 'Détail : ' + (e.message || 'inconnu');
     document.getElementById('retour').hidden = false;
   }
 })();

@@ -109,6 +109,7 @@ footer a{color:#F7B866}
 .nav-user a{margin-left:14px;font-size:14px}
 .role{display:inline-block;font:600 11px var(--f-display);text-transform:uppercase;letter-spacing:.06em;padding:2px 8px;border-radius:4px;background:var(--accent-soft);color:var(--accent-ink);margin-left:6px}
 [hidden]{display:none!important}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--surface);color:var(--fg);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:12px 18px;box-shadow:var(--shadow);z-index:50;max-width:min(560px,calc(100% - 32px));font-size:15px}
 nav a.nav-login{padding:7px 14px;border-radius:8px;border:1px solid var(--accent);color:var(--accent-strong)}
 nav a.nav-login:hover{background:var(--accent);color:#fff}
 @media (max-width:640px){nav a:not(.nav-login){display:none}.hero{padding:52px 0 44px}}
@@ -456,6 +457,16 @@ function lireSession() {
   try { const s = JSON.parse(localStorage.getItem('cegit-session') || 'null'); return s && s.exp > Date.now() ? s : null; } catch (e) { return null; }
 }
 function recevoirSession() {
+  const err = location.hash.match(/^#cegit-erreur=(.*)$/);
+  if (err) {
+    history.replaceState(null, '', location.pathname + location.search);
+    const t = document.createElement('div');
+    t.className = 'toast'; t.setAttribute('role', 'status');
+    t.textContent = "La connexion n'a pas abouti. Réessayez dans un instant ; si cela persiste, contactez un administrateur.";
+    t.title = 'Détail : ' + decodeURIComponent(err[1]);
+    document.body.appendChild(t); setTimeout(() => t.remove(), 9000);
+    return;
+  }
   const m = location.hash.match(/^#cegit=([\w-]+)$/);
   if (!m) return;
   try {

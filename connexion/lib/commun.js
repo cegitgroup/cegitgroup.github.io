@@ -12,28 +12,34 @@ const b64url = (s) => { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.le
 const partie = (s) => JSON.parse(new TextDecoder().decode(b64url(s)));
 let CERTS = null;
 
-// Adresse de la personne connectée, vérifiée sur le jeton signé par Cloudflare Access.
-export async function emailConnecte(request, env) {
-  const jeton = request.headers.get('Cf-Access-Jwt-Assertion');
-  const equipe = env.TEAM_DOMAIN;
-  if (!jeton || !equipe) return null;
+// Vérifie le jeton signé par Cloudflare Access. Renvoie { email } ou { raison } (sans aucun secret).
+export async function identite(request, env) {
+  const equipe = (env.TEAM_DOMAIN || '').trim().replace(/^https?:\/\//, '').replace(/\/+$/, '');
+  const cookie = (request.headers.get('Cookie') || '').match(/(?:^|;\s*)CF_Authorization=([^;]+)/);
+  const jeton = request.headers.get('Cf-Access-Jwt-Assertion') || (cookie && cookie[1]);
+  if (!equipe) return { raison: 'variable TEAM_DOMAIN absente du projet Pages' };
+  if (!jeton) return { raison: 'aucun jeton Cloudflare Access reçu' };
   try {
     const [h, p, s] = jeton.split('.');
     const entete = partie(h), charge = partie(p);
-    if (!CERTS || CERTS.exp < Date.now()) {
+    if (!CERTS || CERTS.exp < Date.now() || CERTS.equipe !== equipe) {
       const r = await fetch(env.ACCESS_CERTS_URL || `https://${equipe}/cdn-cgi/access/certs`);
-      CERTS = { cles: (await r.json()).keys, exp: Date.now() + 3600e3 };
+      if (!r.ok) return { raison: `certificats introuvables pour ${equipe} (${r.status})` };
+      CERTS = { cles: (await r.json()).keys || [], exp: Date.now() + 3600e3, equipe };
     }
     const jwk = CERTS.cles.find((k) => k.kid === entete.kid);
-    if (!jwk) return null;
-    const cle = await crypto.subtle.importKey('jwk', jwk, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify']);
-    if (!(await crypto.subtle.verify('RSASSA-PKCS1-v1_5', cle, b64url(s), new TextEncoder().encode(`${h}.${p}`)))) return null;
-    if (charge.iss !== `https://${equipe}` || charge.exp * 1000 < Date.now()) return null;
-    if (env.ACCESS_AUD && ![].concat(charge.aud).includes(env.ACCESS_AUD)) return null;
+    if (!jwk) return { raison: `clé de signature inconnue pour ${equipe} (le jeton vient de ${charge.iss || '?'})` };
+    const cle = await crypto.subtle.importKey('jwk', { kty: jwk.kty, n: jwk.n, e: jwk.e, alg: 'RS256', ext: true }, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify']);
+    if (!(await crypto.subtle.verify('RSASSA-PKCS1-v1_5', cle, b64url(s), new TextEncoder().encode(`${h}.${p}`)))) return { raison: 'signature invalide' };
+    if (charge.iss !== `https://${equipe}`) return { raison: `émetteur inattendu : ${charge.iss}` };
+    if (charge.exp * 1000 < Date.now()) return { raison: 'session expirée' };
+    if (env.ACCESS_AUD && ![].concat(charge.aud).includes(env.ACCESS_AUD)) return { raison: 'audience inattendue' };
     const email = String(charge.email || '').toLowerCase();
-    return email.endsWith('@cegitgroup.com') ? email : null;
-  } catch { return null; }
+    if (!email.endsWith('@cegitgroup.com')) return { raison: 'adresse hors du domaine cegitgroup.com' };
+    return { email };
+  } catch (e) { return { raison: 'jeton illisible : ' + (e.message || e) }; }
 }
+export async function emailConnecte(request, env) { return (await identite(request, env)).email || null; }
 
 export async function gh(env, methode, chemin, corps) {
   const r = await fetch(`${env.GITHUB_API || 'https://api.github.com'}/repos/${DEPOT}${chemin}`, {
