@@ -7,24 +7,18 @@ Page vitrine des plateformes du **CEGIT** (Centre d'Expertise en Géomatique et 
 
 Pour ajouter une plateforme : copier un bloc `<article class="card">` dans la section voulue et adapter le titre, le texte et les liens.
 
-## Fiches privées et connexion
+## Affichage et connexion
 
-Certaines fiches ne s'affichent qu'après connexion avec le compte `admin`.
-Elles ne figurent pas dans `index.html` : elles sont chiffrées (AES-256-GCM, clé dérivée du mot de passe
-par PBKDF2-SHA256) dans `assets/vignettes-privees.json`. Le compte `visiteur` voit la même chose qu'un
-visiteur anonyme. Aucun mot de passe n'est écrit dans le dépôt.
+La vitrine publique ne montre que le **nom et le logo** de chaque plateforme (logos dans `assets/logos/`).
+Un clic sur une tuile ouvre le formulaire de demande de démonstration (Web3Forms → contact@cegitgroup.com).
+Les plateformes réservées (PoliScope, CegitFlux, CegitImmo, RISCE Talents, Horizon Diaspora) n'y figurent pas.
 
-Modifier les fiches privées ou les mots de passe (Python + `pip install cryptography`) :
+Le bouton « Connexion » mène à l'**Espace CEGIT** (https://espace-cegit.pages.dev, dépôt privé `cegitgroup/espace-cegit`) :
+connexion par code reçu sur une adresse @cegitgroup.com, puis chaque collègue voit le détail des plateformes que
+l'administrateur lui a ouvertes. Les droits s'y gèrent case par case et s'appliquent aussi aux démos (Cloudflare Access).
 
-```
-python tools/vignettes_privees.py extraire     # déchiffre dans vignettes-privees.local.json (ignoré par Git)
-# … modifier le fichier local : ajouter/retirer une fiche, changer group/position …
-python tools/vignettes_privees.py chiffrer     # rechiffre vers assets/vignettes-privees.json
-python tools/vignettes_privees.py chiffrer --nouveau-mot-de-passe-admin --nouveau-mot-de-passe-visiteur
-```
-
-Pour rendre une fiche privée : la retirer de `index.html`, l'ajouter au fichier local, puis `chiffrer`.
-Ce filtre ne gère que l'affichage de la vitrine : les démos restent protégées par Cloudflare Access.
+Pour ajouter une plateforme à la vitrine : une tuile dans la bonne section de `index.html` + son logo dans `assets/logos/`,
+et la même plateforme dans le catalogue de l'Espace CEGIT (`functions/_lib/catalogue.js`).
 
 ## Droits
 
