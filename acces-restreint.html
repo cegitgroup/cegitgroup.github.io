@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Accès restreint · CEGIT</title>
+<link rel="icon" href="assets/logo-cegit.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@500;700&family=Open+Sans:wght@400;600&display=swap">
+<style>
+:root{--bg:#F6F6F4;--surface:#fff;--line:#E2E2DE;--fg:#2B2B2A;--muted:#5A5A57;--accent:#F39200;--accent-strong:#D46F00}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--fg);font:16px/1.55 "Open Sans",system-ui,sans-serif}
+header{background:var(--surface);border-bottom:1px solid var(--line);padding:14px 24px}
+header img{height:34px;display:block}
+main{flex:1;display:flex;align-items:center;justify-content:center;padding:40px 24px}
+.carte{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:14px;padding:40px 36px;max-width:520px;text-align:center}
+.cadenas{width:64px;height:64px;border-radius:50%;background:#FDEBD3;display:flex;align-items:center;justify-content:center;margin:0 auto 18px}
+h1{font:700 24px "Ubuntu",system-ui,sans-serif;margin:0 0 10px}
+p{color:var(--muted);margin:0 0 24px}
+.btn{display:inline-block;font:500 15px "Ubuntu",system-ui,sans-serif;padding:10px 18px;border-radius:8px;background:var(--accent);color:#fff;text-decoration:none;margin:4px}
+.btn:hover{background:var(--accent-strong)}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header><a href="https://solutions.cegitgroup.com/"><img src="https://solutions.cegitgroup.com/assets/logo-cegit.png" alt="CEGIT"></a></header>
+<main>
+  <div class="carte">
+    <div class="cadenas" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#D46F00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+    <h1>L'accès à cette plateforme est restreint.</h1>
+    <p>Votre compte CEGIT n'est pas autorisé sur cette plateforme. Pour en obtenir l'accès, adressez-vous à un administrateur.</p>
+    <a class="btn" href="https://solutions.cegitgroup.com/">Retour aux plateformes</a>
+    <a class="btn ghost" href="mailto:contact@cegitgroup.com?subject=Demande%20d%27acc%C3%A8s%20%C3%A0%20une%20plateforme">Demander l'accès</a>
+  </div>
+</main>
+</body>
+</html>

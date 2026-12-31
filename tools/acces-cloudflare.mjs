@@ -10,7 +10,8 @@
 // autorisées (administrateurs + membres cochés), message de refus personnalisé.
 import { readFileSync } from 'node:fs';
 
-const MESSAGE_REFUS = "L'accès à cette plateforme est restreint.";
+// Page affichée à un membre non autorisé (Cloudflare refuse la ponctuation dans un message personnalisé).
+const PAGE_REFUS = 'https://solutions.cegitgroup.com/acces-restreint.html';
 const PREFIXE = 'CEGIT – ';
 const DUREE = '24h';
 const ANCIENNE = process.env.ANCIENNE_APP || 'Démos CEGIT';
@@ -64,7 +65,7 @@ function corpsApp(app, modifs) {
     session_duration: app.session_duration || DUREE,
     allowed_idps: app.allowed_idps || [], auto_redirect_to_identity: !!app.auto_redirect_to_identity,
     app_launcher_visible: app.app_launcher_visible ?? true,
-    custom_deny_message: app.custom_deny_message || undefined,
+    custom_deny_url: app.custom_deny_url || undefined,
     policies: (app.policies || []).map((p, i) => ({ id: p.id, precedence: p.precedence ?? i + 1 })),
     ...modifs,
   };
@@ -104,7 +105,10 @@ for (const p of PLATEFORMES) {
   let app = apps.find((a) => a.name === nom) || apps.find((a) => a !== ancienne() && uris(a).includes(p.hote));
   if (!app) {
     const anc = ancienne();
+    let restaurer = null;
     if (anc && uris(anc).some((u) => u === p.hote || u === '*.' + p.hote)) {
+      const avant = (anc.destinations || []).map((d) => ({ type: d.type || 'public', uri: d.uri }));
+      restaurer = async () => { if (apps.includes(anc)) { await appel('PUT', `/access/apps/${anc.id}`, corpsApp(anc, { destinations: avant })); anc.destinations = avant; console.log(`↩ ${p.nom} : remise sous la protection commune « ${ANCIENNE} » après l'erreur`); } };
       fait(`${p.nom} : retrait de l'application commune « ${ANCIENNE} »`);
       if (!SIMULATION) {
         const reste = sansHote(anc.destinations || [], p.hote);
@@ -113,20 +117,20 @@ for (const p of PLATEFORMES) {
       } else anc.destinations = sansHote(anc.destinations || [], p.hote);
     }
     fait(`${p.nom} : création de l'application Access « ${nom} »`);
-    if (!SIMULATION) await appel('POST', '/access/apps', {
+    if (!SIMULATION) try { await appel('POST', '/access/apps', {
       name: nom, type: 'self_hosted', domain: p.hote,
       destinations: [{ type: 'public', uri: p.hote }, { type: 'public', uri: '*.' + p.hote }],
-      session_duration: DUREE, app_launcher_visible: true, custom_deny_message: MESSAGE_REFUS,
+      session_duration: DUREE, app_launcher_visible: true, custom_deny_url: PAGE_REFUS,
       ...(otp ? { allowed_idps: [otp.id], auto_redirect_to_identity: true } : {}),
       policies: [{ id: pol.id, precedence: 1 }],
-    });
+    }); } catch (err) { if (restaurer) await restaurer().catch(() => {}); throw err; }
   } else {
     const ids = (app.policies || []).map((x) => x.id);
-    if (!pol || ids.length !== 1 || ids[0] !== pol.id || app.custom_deny_message !== MESSAGE_REFUS) {
-      fait(`${p.nom} : l'application « ${app.name} » n'applique plus que la politique « ${nom} » et affiche le message de refus`);
+    if (!pol || ids.length !== 1 || ids[0] !== pol.id || app.custom_deny_url !== PAGE_REFUS) {
+      fait(`${p.nom} : l'application « ${app.name} » n'applique plus que la politique « ${nom} » et affiche la page « accès restreint »`);
       if (!SIMULATION) {
         const complet = (await appel('GET', `/access/apps/${app.id}`)).result;
-        await appel('PUT', `/access/apps/${app.id}`, corpsApp(complet, { policies: [{ id: pol.id, precedence: 1 }], custom_deny_message: MESSAGE_REFUS }));
+        await appel('PUT', `/access/apps/${app.id}`, corpsApp(complet, { policies: [{ id: pol.id, precedence: 1 }], custom_deny_url: PAGE_REFUS }));
       }
     }
   }
