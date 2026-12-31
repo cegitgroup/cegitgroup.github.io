@@ -98,15 +98,18 @@ dialog.demo::backdrop{background:rgba(20,20,19,.6)}
 .nav-login{font:500 14px var(--f-display);margin-left:20px;text-decoration:none;display:inline-block;padding:7px 14px;border-radius:8px;border:1px solid var(--accent);background:transparent;color:var(--accent-strong);cursor:pointer}
 .nav-login:hover{background:var(--accent);color:#fff}
 .nav-user{font:500 14px var(--f-display);color:var(--muted);margin-left:20px}
-.grid.minis{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
-.card.mini{flex-direction:row;align-items:center;gap:14px;padding:16px 18px;text-align:left;font:inherit;color:var(--fg);cursor:pointer;border-top-width:4px}
-.card.mini h3{font:700 17px/1.25 var(--f-display)}
-.card.mini .logo{width:44px;height:44px;border-radius:10px;object-fit:contain;flex:none}
+.grid.minis{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card.mini{align-items:center;text-align:center;gap:10px;padding:22px 14px 18px}
+.card.mini h3{font:700 17px/1.25 var(--f-display);flex:1}
+.card.mini .actions{margin-top:4px;gap:8px}
+.card.mini .btn{padding:8px 10px;font-size:13px}
+.card.mini .logo{width:64px;height:64px;border-radius:10px;object-fit:contain;flex:none}
 .card.mini:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.nav-link{font:inherit;border:0;background:none;color:var(--accent-strong);cursor:pointer;padding:0;text-decoration:underline}
 footer{margin-top:56px;background:var(--brand-deep);color:#D6D6D2;padding:32px 0;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 footer a{color:#F7B866}
-@media (max-width:640px){nav a:not(.nav-login){display:none}.nav-login,.nav-user{margin-left:0}.hero{padding:52px 0 44px}}
+@media (max-width:640px){nav a{display:none}.nav-login,.nav-user{margin-left:0}.hero{padding:52px 0 44px}}
 </style>
 </head>
 <body>
@@ -119,7 +122,9 @@ footer a{color:#F7B866}
     <nav aria-label="Navigation">
       <a href="#plateformes">Plateformes</a>
       <a href="https://cegitgroup.com/fr">Site web</a>
-      <a class="nav-login" href="https://espace-cegit.pages.dev/">Connexion</a>
+      <a href="gerer-acces.html" id="nav-admin" hidden>Gérer les accès</a>
+      <button type="button" class="nav-login" id="btn-connexion">Connexion</button>
+      <span class="nav-user" id="nav-user" hidden><span id="nav-email"></span> · <button type="button" class="nav-link" id="btn-deconnexion">Déconnexion</button></span>
     </nav>
   </div>
 </header>
@@ -129,7 +134,7 @@ footer a{color:#F7B866}
     <div class="kicker">Centre d'Expertise en Géomatique et Ingénierie Territoriale</div>
     <h1>Des plateformes cartocentrées au service des territoires africains</h1>
     <p>Le CEGIT transforme les données géographiques en outils d'aide à la décision pour les institutions, les collectivités et les acteurs du développement, au Sénégal et en Afrique de l'Ouest.</p>
-    <p>Découvrez nos démonstrateurs et demandez une présentation : cliquez sur une plateforme, l'équipe CEGIT vous la montre en réunion ou à distance. Collègues CEGIT : utilisez « Connexion » avec votre adresse professionnelle.</p>
+    <p>Découvrez nos démonstrateurs et demandez une présentation : l'équipe CEGIT vous la montre en réunion ou à distance. Collègues CEGIT : « Connexion » avec votre adresse professionnelle pour accéder à vos plateformes.</p>
     <div class="credo">Convaincre par la démonstration</div>
   </div>
 </div>
@@ -150,12 +155,12 @@ footer a{color:#F7B866}
     <h2>Pilotage des politiques publiques</h2>
     <p>Observatoires et atlas pour suivre, comparer et décider à l'échelle nationale et territoriale.</p>
     <div class="grid minis">
-      <button type="button" class="card mini" data-demo="C-Health" aria-label="C-Health : demander une démonstration"><img class="logo" src="assets/logos/c-health.svg" alt=""><h3>C-Health</h3></button>
-      <button type="button" class="card mini" data-demo="Defar" aria-label="Defar : demander une démonstration"><img class="logo" src="assets/logos/defar.svg" alt=""><h3>Defar</h3></button>
-      <button type="button" class="card mini" data-demo="PatriBâti" aria-label="PatriBâti : demander une démonstration"><img class="logo" src="assets/logos/patribati.svg" alt=""><h3>PatriBâti</h3></button>
-      <button type="button" class="card mini" data-demo="Sénégal 2050" aria-label="Sénégal 2050 : demander une démonstration"><img class="logo" src="assets/logos/senegal2050.svg" alt=""><h3>Sénégal 2050</h3></button>
-      <button type="button" class="card mini" data-demo="Carte des réalisations" aria-label="Carte des réalisations : demander une démonstration"><img class="logo" src="assets/logos/carte-realisations.svg" alt=""><h3>Carte des réalisations</h3></button>
-      <button type="button" class="card mini" data-demo="Observatoire des territoires" aria-label="Observatoire des territoires : demander une démonstration"><img class="logo" src="assets/logos/observatoire-territoires.svg" alt=""><h3>Observatoire des territoires</h3></button>
+      <article class="card mini"><img class="logo" src="assets/logos/c-health.svg" alt=""><h3>C-Health</h3><div class="actions"><button type="button" class="btn primary" data-demo="C-Health">Demander une démo</button><a class="btn ghost" href="https://c-health.pages.dev/" target="_blank" rel="noopener">Se connecter</a></div></article>
+      <article class="card mini"><img class="logo" src="assets/logos/defar.svg" alt=""><h3>Defar</h3><div class="actions"><button type="button" class="btn primary" data-demo="Defar">Demander une démo</button><a class="btn ghost" href="https://defar.pages.dev/" target="_blank" rel="noopener">Se connecter</a></div></article>
+      <article class="card mini"><img class="logo" src="assets/logos/patribati.svg" alt=""><h3>PatriBâti</h3><div class="actions"><button type="button" class="btn primary" data-demo="PatriBâti">Demander une démo</button><a class="btn ghost" href="https://patribati.pages.dev/" target="_blank" rel="noopener">Se connecter</a></div></article>
+      <article class="card mini"><img class="logo" src="assets/logos/senegal2050.svg" alt=""><h3>Sénégal 2050</h3><div class="actions"><button type="button" class="btn primary" data-demo="Sénégal 2050">Demander une démo</button><a class="btn ghost" href="https://senegal2050.pages.dev/" target="_blank" rel="noopener">Se connecter</a></div></article>
+      <article class="card mini"><img class="logo" src="assets/logos/carte-realisations.svg" alt=""><h3>Carte des réalisations</h3><div class="actions"><button type="button" class="btn primary" data-demo="Carte des réalisations">Demander une démo</button><a class="btn ghost" href="https://carte-realisations.pages.dev/" target="_blank" rel="noopener">Se connecter</a></div></article>
+      <article class="card mini"><img class="logo" src="assets/logos/observatoire-territoires.svg" alt=""><h3>Observatoire des territoires</h3><div class="actions"><button type="button" class="btn primary" data-demo="Observatoire des territoires">Demander une démo</button><a class="btn ghost" href="https://observatoire-territoires.pages.dev/" target="_blank" rel="noopener">Se connecter</a></div></article>
     </div>
   </section>
 
@@ -163,9 +168,9 @@ footer a{color:#F7B866}
     <h2>Collectivités</h2>
     <p>Portails communaux qui rapprochent la commune de ses habitants, avec la carte au cœur du service.</p>
     <div class="grid minis">
-      <button type="button" class="card mini" data-demo="Golf Sud" aria-label="Golf Sud : demander une démonstration"><img class="logo" src="assets/logos/golf-sud.png" alt=""><h3>Golf Sud</h3></button>
-      <button type="button" class="card mini" data-demo="Koki" aria-label="Koki : demander une démonstration"><img class="logo" src="assets/logos/koki-ville.png" alt=""><h3>Koki</h3></button>
-      <button type="button" class="card mini" data-demo="Liggéey Territorial" aria-label="Liggéey Territorial : demander une démonstration"><img class="logo" src="assets/logos/liggeey-territorial.svg" alt=""><h3>Liggéey Territorial</h3></button>
+      <article class="card mini"><img class="logo" src="assets/logos/golf-sud.png" alt=""><h3>Golf Sud</h3><div class="actions"><button type="button" class="btn primary" data-demo="Golf Sud">Demander une démo</button><a class="btn ghost" href="https://golf-sud.pages.dev/" target="_blank" rel="noopener">Se connecter</a></div></article>
+      <article class="card mini"><img class="logo" src="assets/logos/koki-ville.png" alt=""><h3>Koki</h3><div class="actions"><button type="button" class="btn primary" data-demo="Koki">Demander une démo</button><a class="btn ghost" href="https://koki-ville.pages.dev/" target="_blank" rel="noopener">Se connecter</a></div></article>
+      <article class="card mini"><img class="logo" src="assets/logos/liggeey-territorial.svg" alt=""><h3>Liggéey Territorial</h3><div class="actions"><button type="button" class="btn primary" data-demo="Liggéey Territorial">Demander une démo</button><a class="btn ghost" href="https://liggeey-territorial.pages.dev/" target="_blank" rel="noopener">Se connecter</a></div></article>
     </div>
   </section>
 
@@ -173,7 +178,10 @@ footer a{color:#F7B866}
     <h2>Citoyenneté et réseaux</h2>
     <p>Plateformes de dialogue, de mise en réseau et d'organisation des acteurs.</p>
     <div class="grid minis">
-      <button type="button" class="card mini" data-demo="PDNT" aria-label="PDNT : demander une démonstration"><img class="logo" src="assets/logos/pdnt.png" alt=""><h3>PDNT</h3></button>
+      <article class="card mini"><img class="logo" src="assets/logos/pdnt.png" alt=""><h3>PDNT</h3><div class="actions"><button type="button" class="btn primary" data-demo="PDNT">Demander une démo</button><a class="btn ghost" href="https://pdnt.pages.dev/" target="_blank" rel="noopener">Se connecter</a></div></article>
+      <article class="card mini"><img class="logo" src="assets/logos/poliscope.svg" alt=""><h3>PoliScope</h3><div class="actions"><button type="button" class="btn primary" data-demo="PoliScope">Demander une démo</button><a class="btn ghost" href="https://poliscope.pages.dev/" target="_blank" rel="noopener">Se connecter</a></div></article>
+      <article class="card mini"><img class="logo" src="assets/logos/risce-talents.png" alt=""><h3>RISCE Talents</h3><div class="actions"><button type="button" class="btn primary" data-demo="RISCE Talents">Demander une démo</button><a class="btn ghost" href="https://risce-talents.pages.dev/" target="_blank" rel="noopener">Se connecter</a></div></article>
+      <article class="card mini"><img class="logo" src="assets/logos/horizon-diaspora.svg" alt=""><h3>Horizon Diaspora</h3><div class="actions"><button type="button" class="btn primary" data-demo="Horizon Diaspora">Demander une démo</button><a class="btn ghost" href="https://horizon-diaspora.pages.dev/" target="_blank" rel="noopener">Se connecter</a></div></article>
     </div>
   </section>
 
@@ -181,8 +189,9 @@ footer a{color:#F7B866}
     <h2>Transports, logistique et mobilité</h2>
     <p>Calculer, comparer et optimiser les déplacements de personnes et de marchandises.</p>
     <div class="grid minis">
-      <button type="button" class="card mini" data-demo="CETUD Mobility Data" aria-label="CETUD Mobility Data : demander une démonstration"><img class="logo" src="assets/logos/cetud-mobility.svg" alt=""><h3>CETUD Mobility Data</h3></button>
-      <button type="button" class="card mini" data-demo="Yoon Wu Wóor" aria-label="Yoon Wu Wóor : demander une démonstration"><img class="logo" src="assets/logos/yoonwuwoor.svg" alt=""><h3>Yoon Wu Wóor</h3></button>
+      <article class="card mini"><img class="logo" src="assets/logos/cetud-mobility.svg" alt=""><h3>CETUD Mobility Data</h3><div class="actions"><button type="button" class="btn primary" data-demo="CETUD Mobility Data">Demander une démo</button><a class="btn ghost" href="https://cetud-mobility.pages.dev/" target="_blank" rel="noopener">Se connecter</a></div></article>
+      <article class="card mini"><img class="logo" src="assets/logos/yoonwuwoor.svg" alt=""><h3>Yoon Wu Wóor</h3><div class="actions"><button type="button" class="btn primary" data-demo="Yoon Wu Wóor">Demander une démo</button><a class="btn ghost" href="https://yoonwuwoor.pages.dev/" target="_blank" rel="noopener">Se connecter</a></div></article>
+      <article class="card mini"><img class="logo" src="assets/logos/cegitflux.png" alt=""><h3>CegitFlux</h3><div class="actions"><button type="button" class="btn primary" data-demo="CegitFlux">Demander une démo</button><a class="btn ghost" href="https://cegitflux.pages.dev/" target="_blank" rel="noopener">Se connecter</a></div></article>
     </div>
   </section>
 
@@ -190,8 +199,9 @@ footer a{color:#F7B866}
     <h2>Économie et patrimoine</h2>
     <p>Rendre visibles les opportunités et les richesses des territoires.</p>
     <div class="grid minis">
-      <button type="button" class="card mini" data-demo="Atlas de l&#x27;investissement" aria-label="Atlas de l&#x27;investissement : demander une démonstration"><img class="logo" src="assets/logos/atlas-investissement.svg" alt=""><h3>Atlas de l&#x27;investissement</h3></button>
-      <button type="button" class="card mini" data-demo="Sénégal Patrimoines" aria-label="Sénégal Patrimoines : demander une démonstration"><img class="logo" src="assets/logos/senegal-patrimoines.svg" alt=""><h3>Sénégal Patrimoines</h3></button>
+      <article class="card mini"><img class="logo" src="assets/logos/atlas-investissement.svg" alt=""><h3>Atlas de l&#x27;investissement</h3><div class="actions"><button type="button" class="btn primary" data-demo="Atlas de l&#x27;investissement">Demander une démo</button><a class="btn ghost" href="https://atlas-investissement.pages.dev/" target="_blank" rel="noopener">Se connecter</a></div></article>
+      <article class="card mini"><img class="logo" src="assets/logos/senegal-patrimoines.svg" alt=""><h3>Sénégal Patrimoines</h3><div class="actions"><button type="button" class="btn primary" data-demo="Sénégal Patrimoines">Demander une démo</button><a class="btn ghost" href="https://senegal-patrimoines.pages.dev/" target="_blank" rel="noopener">Se connecter</a></div></article>
+      <article class="card mini"><img class="logo" src="assets/logos/cegitimmo.svg" alt=""><h3>CegitImmo</h3><div class="actions"><button type="button" class="btn primary" data-demo="CegitImmo">Demander une démo</button><a class="btn ghost" href="https://cegitimmo.pages.dev/" target="_blank" rel="noopener">Se connecter</a></div></article>
     </div>
   </section>
 
@@ -199,7 +209,7 @@ footer a{color:#F7B866}
     <h2>API et services</h2>
     <p>Des briques géospatiales réutilisables, bâties sur une pile open source.</p>
     <div class="grid minis">
-      <button type="button" class="card mini" data-demo="API CEGIT" aria-label="API CEGIT : demander une démonstration"><img class="logo" src="assets/logos/api-cegit.svg" alt=""><h3>API CEGIT</h3></button>
+      <article class="card mini"><img class="logo" src="assets/logos/api-cegit.svg" alt=""><h3>API CEGIT</h3><div class="actions"><button type="button" class="btn primary" data-demo="API CEGIT">Demander une démo</button><a class="btn ghost" href="https://api-cegit.pages.dev/" target="_blank" rel="noopener">Se connecter</a></div></article>
     </div>
   </section>
 
@@ -233,6 +243,21 @@ footer a{color:#F7B866}
   </div>
 </dialog>
 
+
+<dialog class="demo" id="connexion">
+  <div class="demo-head">
+    <div class="kicker">Collègues CEGIT</div>
+    <h2>Connexion</h2>
+  </div>
+  <form id="connexion-form">
+    <label>Adresse e-mail professionnelle<input name="email" type="email" required autocomplete="email" placeholder="prenom.nom@cegitgroup.com"></label>
+    <p class="err" id="connexion-erreur" hidden>Seules les adresses @cegitgroup.com peuvent se connecter.</p>
+    <div class="foot">
+      <button type="button" class="btn ghost" data-close>Annuler</button>
+      <button type="submit" class="btn primary">Se connecter</button>
+    </div>
+  </form>
+</dialog>
 
 <footer>
   <div class="wrap">
@@ -288,6 +313,60 @@ form.addEventListener('submit', async e => {
   }
   form.hidden = true; done.hidden = false;
 });
+// ---------------------------------------------------------------------------
+// Affichage des plateformes (assets/plateformes.json) selon les accès (assets/acces.json).
+// Anonyme : nom + logo des plateformes publiques. Collègue @cegitgroup.com connecté :
+// détail des plateformes que l'administrateur lui a cochées (page gerer-acces.html).
+// ---------------------------------------------------------------------------
+const DOMAINE = 'cegitgroup.com';
+const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let PLATEFORMES = [], ACCES = { admins: [], tous: [], utilisateurs: {} };
+const moi = () => { try { return sessionStorage.getItem('cegit-email'); } catch { return null; } };
+
+function visibles(email) {
+  if (!email) return null;
+  if ((ACCES.admins || []).includes(email)) return new Set(PLATEFORMES.map((p) => p.id));
+  return new Set([...(ACCES.tous || []), ...((ACCES.utilisateurs || {})[email] || [])]);
+}
+// Anonyme : toutes les vignettes. Collègue connecté : seulement ses vignettes.
+function vignette(p) {
+  return `<article class="card mini"><img class="logo" src="${esc(p.logo)}" alt=""><h3>${esc(p.nom)}</h3>`
+    + `<div class="actions"><button type="button" class="btn primary" data-demo="${esc(p.nom)}">Demander une démo</button>`
+    + `<a class="btn ghost" href="${esc(p.url)}" target="_blank" rel="noopener">Se connecter</a></div></article>`;
+}
+function afficher() {
+  const email = moi(), vues = visibles(email);
+  document.querySelectorAll('section.group').forEach((sec) => {
+    const liste = PLATEFORMES.filter((p) => p.section === sec.dataset.group && (!vues || vues.has(p.id)));
+    sec.querySelector('.grid').innerHTML = liste.map(vignette).join('');
+    sec.style.display = liste.length ? '' : 'none';
+  });
+  document.getElementById('btn-connexion').hidden = !!email;
+  document.getElementById('nav-user').hidden = !email;
+  document.getElementById('nav-email').textContent = email || '';
+  document.getElementById('nav-admin').hidden = !(email && (ACCES.admins || []).includes(email));
+}
+(async () => {
+  try {
+    const v = Date.now();
+    [PLATEFORMES, ACCES] = await Promise.all([
+      fetch('assets/plateformes.json?v=' + v, { cache: 'no-store' }).then((r) => r.json()),
+      fetch('assets/acces.json?v=' + v, { cache: 'no-store' }).then((r) => r.json()),
+    ]);
+    afficher();
+  } catch (e) { console.log('Plateformes non chargées', e); }
+})();
+const dlgC = document.getElementById('connexion'), formC = document.getElementById('connexion-form');
+document.getElementById('btn-connexion').addEventListener('click', () => { formC.reset(); document.getElementById('connexion-erreur').hidden = true; dlgC.showModal(); });
+dlgC.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => dlgC.close()));
+formC.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const email = new FormData(formC).get('email').trim().toLowerCase();
+  if (!email.endsWith('@' + DOMAINE)) { document.getElementById('connexion-erreur').hidden = false; return; }
+  try { sessionStorage.setItem('cegit-email', email); } catch {}
+  dlgC.close(); afficher();
+});
+document.getElementById('btn-deconnexion').addEventListener('click', () => { try { sessionStorage.removeItem('cegit-email'); } catch {} afficher(); });
 </script>
 </body>
 </html>

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>CEGIT · Gérer les accès aux plateformes</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&family=Open+Sans:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#F6F6F4;--surface:#fff;--soft:#EEEEEB;--line:#E2E2DE;--fg:#2B2B2A;--muted:#5A5A57;--accent:#F39200;--accent-strong:#D46F00;--accent-soft:#FDEBD3;--accent-ink:#8A4700;--f-display:"Ubuntu",system-ui,sans-serif;--f-body:"Open Sans",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 var(--f-body)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+header{background:var(--surface);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+header img{height:34px}
+header a{color:var(--muted);font:500 15px var(--f-display);text-decoration:none}
+h1{font:700 28px var(--f-display);margin:28px 0 4px}
+h2{font:700 19px var(--f-display);margin:0 0 6px}
+.intro{color:var(--muted);margin:0 0 20px;max-width:820px}
+.boite{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:18px}
+.ligne{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input[type=email]{font:14px var(--f-body);padding:8px 10px;border:1px solid var(--line);border-radius:8px;min-width:280px;background:var(--bg)}
+.btn{font:500 14px var(--f-display);padding:8px 13px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;text-decoration:none;display:inline-block}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.sm{padding:4px 9px;font-size:12px}
+.puce{display:inline-flex;align-items:center;gap:6px;background:var(--soft);border-radius:999px;padding:4px 6px 4px 12px;font-size:14px}
+.puce button{border:0;background:none;cursor:pointer;color:var(--muted);font-size:16px;line-height:1}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;font-size:13px}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:center}
+th.p{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;font:500 12px var(--f-display);vertical-align:bottom;padding:10px 4px}
+th.p img{width:20px;height:20px;border-radius:4px;transform:rotate(90deg);margin-bottom:6px}
+td.u,th.u{text-align:left;position:sticky;left:0;background:var(--surface);white-space:nowrap;font-weight:600;padding-left:14px}
+tr.tous td{background:var(--accent-soft)}
+tr.tous td.u{background:var(--accent-soft);color:var(--accent-ink)}
+td.res{color:var(--muted);font-size:11px}
+input[type=checkbox]{width:17px;height:17px;accent-color:var(--accent);cursor:pointer}
+td.auto{color:var(--muted)}
+.etapes{margin:8px 0 0;padding-left:20px}.etapes li{margin:4px 0}
+.msg{padding:10px 14px;border-radius:8px;margin:10px 0;background:var(--accent-soft);color:var(--accent-ink)}
+.barre{position:sticky;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding:12px 0;margin-top:10px}
+.barre .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.modif{font-weight:600;color:var(--accent-ink)}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="./"><img src="assets/logo-cegit.png" alt="CEGIT"></a><a href="./">← Retour à la vitrine</a></div></header>
+<main class="wrap">
+  <h1>Accès aux plateformes</h1>
+  <p class="intro">Sans connexion, la vitrine montre toutes les vignettes. Une fois connecté avec son adresse @cegitgroup.com, chaque collègue ne voit que les vignettes cochées pour lui. La ligne orange coche une plateforme pour tous les collègues.</p>
+
+  <div class="boite">
+    <h2>Ajouter un collègue</h2>
+    <form class="ligne" id="f-ajout"><input type="email" id="nouvel" placeholder="prenom.nom@cegitgroup.com" required><button class="btn primary" type="submit">Ajouter</button></form>
+  </div>
+
+  <div class="table-wrap" id="tableau"></div>
+
+  <div class="boite" style="margin-top:18px">
+    <h2>Administrateurs</h2>
+    <p class="intro" style="margin-bottom:8px">Ils voient toutes les plateformes et le lien « Gérer les accès ».</p>
+    <div class="ligne" id="admins"></div>
+    <form class="ligne" id="f-admin" style="margin-top:10px"><input type="email" id="nouvel-admin" placeholder="adresse administrateur" required><button class="btn" type="submit">Ajouter un administrateur</button></form>
+  </div>
+
+  <div class="boite">
+    <h2>Enregistrer</h2>
+    <ol class="etapes">
+      <li>Cliquez sur <b>Télécharger acces.json</b> (en bas de page).</li>
+      <li>Ouvrez <a href="https://github.com/cegitgroup/cegitgroup.github.io/upload/main/assets" target="_blank" rel="noopener">le dossier assets du dépôt sur GitHub</a> (connecté avec un compte du CEGIT), glissez le fichier, puis <b>Commit changes</b>.</li>
+      <li>La vitrine est à jour 1 à 2 minutes plus tard.</li>
+    </ol>
+  </div>
+</main>
+<div class="barre"><div class="wrap"><span id="statut"></span><button class="btn primary" id="b-telecharger" type="button">Télécharger acces.json</button></div></div>
+
+<script>
+const DOMAINE = 'cegitgroup.com';
+const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let P = [], A = null, initial = '';
+const $ = (id) => document.getElementById(id);
+const json = () => JSON.stringify({ _aide: A._aide, admins: [...A.admins].sort(), tous: P.map((p) => p.id).filter((id) => A.tous.includes(id)),
+  utilisateurs: Object.fromEntries(Object.keys(A.utilisateurs).sort().map((e) => [e, P.map((p) => p.id).filter((id) => A.utilisateurs[e].includes(id))])) }, null, 1);
+
+function rendre() {
+  const emails = Object.keys(A.utilisateurs).sort();
+  const tete = `<tr><th class="u">Collègue</th>${P.map((p) => `<th class="p" title="${esc(p.nom)}"><img src="${esc(p.logo)}" alt=""> ${esc(p.nom)}</th>`).join('')}<th></th></tr>`;
+  const tous = `<tr class="tous"><td class="u">Tous les collègues</td>${P.map((p) => `<td><input type="checkbox" data-tous="${p.id}" ${A.tous.includes(p.id) ? 'checked' : ''} aria-label="Tous – ${esc(p.nom)}"></td>`).join('')}<td></td></tr>`;
+  const lignes = emails.map((e) => `<tr><td class="u">${esc(e)}</td>${P.map((p) => A.tous.includes(p.id)
+    ? '<td class="auto" title="Ouverte à tous">✓</td>'
+    : `<td><input type="checkbox" data-u="${esc(e)}" data-p="${p.id}" ${A.utilisateurs[e].includes(p.id) ? 'checked' : ''} aria-label="${esc(e)} – ${esc(p.nom)}"></td>`).join('')}
+    <td><button class="btn sm" data-suppr="${esc(e)}" type="button">Retirer</button></td></tr>`).join('');
+  $('tableau').innerHTML = `<table>${tete}${tous}${lignes}</table>`;
+  $('admins').innerHTML = A.admins.map((e) => `<span class="puce">${esc(e)}<button type="button" data-suppr-admin="${esc(e)}" aria-label="Retirer">×</button></span>`).join('') || '<span style="color:var(--muted)">Aucun administrateur : ajoutez votre adresse.</span>';
+  const m = json() !== initial;
+  $('statut').innerHTML = m ? '<span class="modif">Modifications à enregistrer : téléchargez le fichier puis déposez-le sur GitHub.</span>' : 'Aucune modification.';
+}
+
+document.addEventListener('change', (e) => {
+  const c = e.target;
+  if (c.dataset.tous) { A.tous = c.checked ? [...new Set([...A.tous, c.dataset.tous])] : A.tous.filter((x) => x !== c.dataset.tous); }
+  else if (c.dataset.u) { const l = A.utilisateurs[c.dataset.u]; A.utilisateurs[c.dataset.u] = c.checked ? [...new Set([...l, c.dataset.p])] : l.filter((x) => x !== c.dataset.p); }
+  else return;
+  rendre();
+});
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-suppr],[data-suppr-admin]'); if (!b) return;
+  if (b.dataset.suppr) delete A.utilisateurs[b.dataset.suppr];
+  else A.admins = A.admins.filter((x) => x !== b.dataset.supprAdmin);
+  rendre();
+});
+const valide = (email) => { if (!email.endsWith('@' + DOMAINE)) { alert('Adresse @' + DOMAINE + ' uniquement.'); return false; } return true; };
+$('f-ajout').addEventListener('submit', (e) => { e.preventDefault(); const m = $('nouvel').value.trim().toLowerCase(); if (!valide(m)) return; A.utilisateurs[m] ||= []; $('nouvel').value = ''; rendre(); });
+$('f-admin').addEventListener('submit', (e) => { e.preventDefault(); const m = $('nouvel-admin').value.trim().toLowerCase(); if (!valide(m)) return; if (!A.admins.includes(m)) A.admins.push(m); $('nouvel-admin').value = ''; rendre(); });
+$('b-telecharger').addEventListener('click', () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([json() + '\n'], { type: 'application/json' }));
+  a.download = 'acces.json'; a.click(); URL.revokeObjectURL(a.href);
+});
+window.addEventListener('beforeunload', (e) => { if (A && json() !== initial) { e.preventDefault(); e.returnValue = ''; } });
+(async () => {
+  const v = Date.now();
+  [P, A] = await Promise.all([fetch('assets/plateformes.json?v=' + v, { cache: 'no-store' }).then((r) => r.json()), fetch('assets/acces.json?v=' + v, { cache: 'no-store' }).then((r) => r.json())]);
+  A.admins ||= []; A.tous ||= []; A.utilisateurs ||= {};
+  initial = json(); rendre();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+ "_aide": "Fichier généré par la page gerer-acces.html. admins = voient tout ; tous = plateformes visibles par tout collègue @cegitgroup.com connecté ; utilisateurs = plateformes en plus pour une adresse donnée.",
+ "admins": [],
+ "tous": [
+  "c-health",
+  "defar",
+  "patribati",
+  "senegal2050",
+  "carte-realisations",
+  "observatoire-territoires",
+  "golf-sud",
+  "koki-ville",
+  "liggeey-territorial",
+  "pdnt",
+  "cetud-mobility",
+  "yoonwuwoor",
+  "atlas-investissement",
+  "senegal-patrimoines",
+  "api-cegit"
+ ],
+ "utilisateurs": {}
+}

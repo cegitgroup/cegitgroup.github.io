@@ -1,0 +1,142 @@
+[
+ {
+  "id": "c-health",
+  "nom": "C-Health",
+  "section": "pilotage",
+  "logo": "assets/logos/c-health.svg",
+  "url": "https://c-health.pages.dev/"
+ },
+ {
+  "id": "defar",
+  "nom": "Defar",
+  "section": "pilotage",
+  "logo": "assets/logos/defar.svg",
+  "url": "https://defar.pages.dev/"
+ },
+ {
+  "id": "patribati",
+  "nom": "PatriBâti",
+  "section": "pilotage",
+  "logo": "assets/logos/patribati.svg",
+  "url": "https://patribati.pages.dev/"
+ },
+ {
+  "id": "senegal2050",
+  "nom": "Sénégal 2050",
+  "section": "pilotage",
+  "logo": "assets/logos/senegal2050.svg",
+  "url": "https://senegal2050.pages.dev/"
+ },
+ {
+  "id": "carte-realisations",
+  "nom": "Carte des réalisations",
+  "section": "pilotage",
+  "logo": "assets/logos/carte-realisations.svg",
+  "url": "https://carte-realisations.pages.dev/"
+ },
+ {
+  "id": "observatoire-territoires",
+  "nom": "Observatoire des territoires",
+  "section": "pilotage",
+  "logo": "assets/logos/observatoire-territoires.svg",
+  "url": "https://observatoire-territoires.pages.dev/"
+ },
+ {
+  "id": "golf-sud",
+  "nom": "Golf Sud",
+  "section": "collectivites",
+  "logo": "assets/logos/golf-sud.png",
+  "url": "https://golf-sud.pages.dev/"
+ },
+ {
+  "id": "koki-ville",
+  "nom": "Koki",
+  "section": "collectivites",
+  "logo": "assets/logos/koki-ville.png",
+  "url": "https://koki-ville.pages.dev/"
+ },
+ {
+  "id": "liggeey-territorial",
+  "nom": "Liggéey Territorial",
+  "section": "collectivites",
+  "logo": "assets/logos/liggeey-territorial.svg",
+  "url": "https://liggeey-territorial.pages.dev/"
+ },
+ {
+  "id": "pdnt",
+  "nom": "PDNT",
+  "section": "reseaux",
+  "logo": "assets/logos/pdnt.png",
+  "url": "https://pdnt.pages.dev/"
+ },
+ {
+  "id": "poliscope",
+  "nom": "PoliScope",
+  "section": "reseaux",
+  "logo": "assets/logos/poliscope.svg",
+  "url": "https://poliscope.pages.dev/"
+ },
+ {
+  "id": "risce-talents",
+  "nom": "RISCE Talents",
+  "section": "reseaux",
+  "logo": "assets/logos/risce-talents.png",
+  "url": "https://risce-talents.pages.dev/"
+ },
+ {
+  "id": "horizon-diaspora",
+  "nom": "Horizon Diaspora",
+  "section": "reseaux",
+  "logo": "assets/logos/horizon-diaspora.svg",
+  "url": "https://horizon-diaspora.pages.dev/"
+ },
+ {
+  "id": "cetud-mobility",
+  "nom": "CETUD Mobility Data",
+  "section": "mobilite",
+  "logo": "assets/logos/cetud-mobility.svg",
+  "url": "https://cetud-mobility.pages.dev/"
+ },
+ {
+  "id": "yoonwuwoor",
+  "nom": "Yoon Wu Wóor",
+  "section": "mobilite",
+  "logo": "assets/logos/yoonwuwoor.svg",
+  "url": "https://yoonwuwoor.pages.dev/"
+ },
+ {
+  "id": "cegitflux",
+  "nom": "CegitFlux",
+  "section": "mobilite",
+  "logo": "assets/logos/cegitflux.png",
+  "url": "https://cegitflux.pages.dev/"
+ },
+ {
+  "id": "atlas-investissement",
+  "nom": "Atlas de l'investissement",
+  "section": "economie",
+  "logo": "assets/logos/atlas-investissement.svg",
+  "url": "https://atlas-investissement.pages.dev/"
+ },
+ {
+  "id": "senegal-patrimoines",
+  "nom": "Sénégal Patrimoines",
+  "section": "economie",
+  "logo": "assets/logos/senegal-patrimoines.svg",
+  "url": "https://senegal-patrimoines.pages.dev/"
+ },
+ {
+  "id": "cegitimmo",
+  "nom": "CegitImmo",
+  "section": "economie",
+  "logo": "assets/logos/cegitimmo.svg",
+  "url": "https://cegitimmo.pages.dev/"
+ },
+ {
+  "id": "api-cegit",
+  "nom": "API CEGIT",
+  "section": "api",
+  "logo": "assets/logos/api-cegit.svg",
+  "url": "https://api-cegit.pages.dev/"
+ }
+]

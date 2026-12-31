@@ -7,18 +7,18 @@ Page vitrine des plateformes du **CEGIT** (Centre d'Expertise en Géomatique et 
 
 Pour ajouter une plateforme : copier un bloc `<article class="card">` dans la section voulue et adapter le titre, le texte et les liens.
 
-## Affichage et connexion
+## Affichage et accès
 
-La vitrine publique ne montre que le **nom et le logo** de chaque plateforme (logos dans `assets/logos/`).
-Un clic sur une tuile ouvre le formulaire de demande de démonstration (Web3Forms → contact@cegitgroup.com).
-Les plateformes réservées (PoliScope, CegitFlux, CegitImmo, RISCE Talents, Horizon Diaspora) n'y figurent pas.
+- **Sans connexion** : toutes les plateformes en vignettes (logo + nom) ; boutons « Demander une démo » (Web3Forms → contact@cegitgroup.com) et « Se connecter ».
+- **Collègue connecté** (bouton « Connexion », adresse @cegitgroup.com) : seulement les vignettes cochées pour lui.
+- **Administrateur** : toutes les vignettes, plus le lien « Gérer les accès ».
 
-Le bouton « Connexion » mène à l'**Espace CEGIT** (https://espace-cegit.pages.dev, dépôt privé `cegitgroup/espace-cegit`) :
-connexion par code reçu sur une adresse @cegitgroup.com, puis chaque collègue voit le détail des plateformes que
-l'administrateur lui a ouvertes. Les droits s'y gèrent case par case et s'appliquent aussi aux démos (Cloudflare Access).
+Fichiers :
+- `assets/plateformes.json` : liste des plateformes (nom, rubrique, logo, lien).
+- `assets/acces.json` : qui voit quoi (`admins`, `tous`, `utilisateurs`). Se modifie avec la page **`gerer-acces.html`** : cocher, télécharger `acces.json`, le déposer dans `assets/` sur GitHub.
 
-Pour ajouter une plateforme à la vitrine : une tuile dans la bonne section de `index.html` + son logo dans `assets/logos/`,
-et la même plateforme dans le catalogue de l'Espace CEGIT (`functions/_lib/catalogue.js`).
+Limite : la connexion vérifie le domaine de l'adresse mais n'envoie pas de code (filtre d'affichage).
+Les démos restent protégées par Cloudflare Access (code envoyé sur l'adresse @cegitgroup.com).
 
 ## Droits
 
