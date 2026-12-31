@@ -13,22 +13,28 @@ Toutes les plateformes s'affichent en vignettes (logo, nom, « Demander une dém
 « Se connecter » ouvre la plateforme, protégée par Cloudflare Access : code reçu par e-mail sur une adresse
 @cegitgroup.com, puis accès si la personne est autorisée, sinon « L'accès à cette plateforme est restreint. ».
 
-## Gestion des accès (back-office `gerer-acces.html`)
+## Connexion des membres et gestion des accès
 
-Tableau Membres / Plateformes : cocher = autorisé ; rôle Administrateur = accès à tout. « Enregistrer et appliquer » :
-1. enregistre les droits dans la **variable de dépôt privée** `ACCES_CEGIT` (jamais publiée dans le dépôt ni dans les journaux) ;
-2. lance le workflow `.github/workflows/acces-cloudflare.yml`, qui exécute `tools/acces-cloudflare.mjs` :
-   une application Access « CEGIT – Nom » par plateforme, avec la liste des adresses autorisées et le message de refus.
-   La case « Simulation » liste les changements sans rien modifier.
+- **Connexion** (vitrine) → `https://connexion-cegit.pages.dev` : page protégée par Cloudflare Access (code reçu par e-mail,
+  membres enregistrés uniquement), qui renvoie sur la vitrine avec l'adresse et le rôle (Admin / Membre) affichés en haut à droite.
+- **Se connecter** (vignette) : connecté → la plateforme s'ouvre si elle est autorisée, sinon `acces-restreint.html` ;
+  non connecté → passage par la page de connexion, qui fait la même vérification.
+- **Administration** (admins) : `https://connexion-cegit.pages.dev/admin/` — tableau Membres / Plateformes, rôles,
+  ajout d'adresses, « Enregistrer et appliquer » (case Simulation pour tester).
 
-Mise en place (une fois) :
-- **Secrets du dépôt** (Settings › Secrets and variables › Actions › Secrets) : `CF_API_TOKEN` (jeton Cloudflare :
-  Access: Apps and Policies — Edit ; Access: Organizations, Identity Providers, and Groups — Read) et `CF_ACCOUNT_ID`.
-- **Jeton GitHub du back-office** (github.com › Settings › Developer settings › Fine-grained tokens) : propriétaire
-  `cegitgroup`, dépôt `cegitgroup.github.io` seulement, permissions **Actions : Read and write** et **Variables : Read and write**.
-  Il se saisit dans le back-office et reste dans le navigateur.
+Fonctionnement :
+- Les droits sont dans la **variable de dépôt privée** `ACCES_CEGIT` (jamais publiée).
+- Le workflow `.github/workflows/acces-cloudflare.yml` (`tools/acces-cloudflare.mjs`) crée dans Cloudflare Access une application
+  « CEGIT – Nom » par plateforme (adresses autorisées, redirection vers `acces-restreint.html` en cas de refus)
+  et « CEGIT – Connexion » (tous les membres).
+- Le dossier `connexion/` est le projet Cloudflare Pages `connexion-cegit` (Root directory `connexion`, Build output `public`),
+  avec ses fonctions dans `connexion/functions` (vérification du jeton Access, rôle lu dans `ACCES_CEGIT`).
 
-Plateformes : liste dans `assets/plateformes.json` (+ logo dans `assets/logos/`, + vignette dans `index.html`).
+Réglages :
+- Secrets du dépôt GitHub : `CF_API_TOKEN` (Access: Apps and Policies — Edit ; Access: Organizations, Identity Providers, and Groups — Read)
+  et `CF_ACCOUNT_ID`.
+- Variables du projet Pages `connexion-cegit` : `GITHUB_TOKEN` (secret ; jeton fine-grained limité à `cegitgroup.github.io`,
+  Actions + Variables en Read and write) et `TEAM_DOMAIN` (domaine d'équipe Cloudflare Access, ex. `xxxx.cloudflareaccess.com`).
 
 ## Droits
 

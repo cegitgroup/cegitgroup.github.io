@@ -29,7 +29,9 @@ const membres = Object.entries(acces.membres || {})
 const admins = membres.filter(([, m]) => m.role === 'admin').map(([e]) => e);
 if (!admins.length) stop('aucun administrateur : au moins un membre doit être admin.');
 const PLATEFORMES = JSON.parse(readFileSync(new URL('../assets/plateformes.json', import.meta.url), 'utf8'))
-  .map((p) => ({ ...p, hote: new URL(p.url).hostname }));
+  .map((p) => ({ ...p, hote: new URL(p.url).hostname }))
+  // Page de connexion de la vitrine : ouverte à tous les membres enregistrés.
+  .concat([{ id: '_connexion', nom: 'Connexion', hote: process.env.CONNEXION_HOTE || 'connexion-cegit.pages.dev', tous: true }]);
 
 async function appel(methode, chemin, corps) {
   const r = await fetch(BASE + chemin, {
@@ -86,7 +88,7 @@ const fait = (txt) => { nb++; console.log((SIMULATION ? '• à faire : ' : '✓
 
 for (const p of PLATEFORMES) {
   const nom = PREFIXE + p.nom;
-  const emails = [...new Set([...admins, ...membres.filter(([, m]) => (m.plateformes || []).includes(p.id)).map(([e]) => e)])].sort();
+  const emails = [...new Set([...admins, ...membres.filter(([, m]) => p.tous || (m.plateformes || []).includes(p.id)).map(([e]) => e)])].sort();
   const include = emails.map((email) => ({ email: { email } }));
   const resume = `${emails.length} personne(s) autorisée(s)`;
 

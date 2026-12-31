@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Connexion · CEGIT</title>
+<link rel="icon" href="https://solutions.cegitgroup.com/assets/logo-cegit.png">
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#F6F6F4;color:#2B2B2A;font:16px/1.55 "Open Sans",system-ui,sans-serif}
+.carte{background:#fff;border:1px solid #E2E2DE;border-top:4px solid #F39200;border-radius:14px;padding:36px;max-width:480px;text-align:center}
+img{height:38px;margin-bottom:18px}
+h1{font:700 20px system-ui,sans-serif;margin:0 0 8px}
+p{color:#5A5A57;margin:0 0 18px}
+a.btn{display:inline-block;padding:10px 18px;border-radius:8px;background:#F39200;color:#fff;text-decoration:none;font-weight:600}
+</style>
+</head>
+<body>
+<div class="carte">
+  <img src="https://solutions.cegitgroup.com/assets/logo-cegit.png" alt="CEGIT">
+  <h1 id="titre">Connexion en cours…</h1>
+  <p id="texte">Vous allez être redirigé vers la vitrine.</p>
+  <a class="btn" id="retour" href="https://solutions.cegitgroup.com/" hidden>Retour à la vitrine</a>
+</div>
+<script>
+// Page protégée par Cloudflare Access (code reçu par e-mail). Une fois la personne connectée,
+// on lit son profil puis on la renvoie vers la vitrine (ou vers la plateforme demandée).
+const VITRINE = 'https://solutions.cegitgroup.com/';
+const RESTREINT = VITRINE + 'acces-restreint.html';
+const b64 = (o) => btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+(async () => {
+  const params = new URLSearchParams(location.search);
+  try {
+    const [moi, plateformes] = await Promise.all([
+      fetch('/api/moi', { cache: 'no-store' }).then((r) => r.ok ? r.json() : Promise.reject(new Error('session'))),
+      fetch(VITRINE + 'assets/plateformes.json', { cache: 'no-store' }).then((r) => r.json()),
+    ]);
+    if (!moi.role) {
+      document.getElementById('titre').textContent = 'Adresse non enregistrée';
+      document.getElementById('texte').textContent = `${moi.email} n'est pas encore enregistrée comme membre du CEGIT. Demandez à un administrateur de vous ajouter.`;
+      document.getElementById('retour').hidden = false;
+      return;
+    }
+    const session = { email: moi.email, role: moi.role, plateformes: moi.plateformes, exp: Date.now() + 24 * 3600e3 };
+    const vers = params.get('vers');
+    const cible = plateformes.find((p) => p.id === vers);
+    if (cible) {
+      const ok = moi.role === 'admin' || moi.plateformes.includes(cible.id);
+      location.replace(ok ? cible.url : RESTREINT);
+      return;
+    }
+    location.replace(VITRINE + '#cegit=' + b64(session));
+  } catch (e) {
+    document.getElementById('titre').textContent = 'Connexion impossible';
+    document.getElementById('texte').textContent = "La connexion n'a pas pu être vérifiée. Réessayez dans un instant.";
+    document.getElementById('retour').hidden = false;
+  }
+})();
+</script>
+</body>
+</html>
