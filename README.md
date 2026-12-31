@@ -9,16 +9,26 @@ Pour ajouter une plateforme : copier un bloc `<article class="card">` dans la se
 
 ## Affichage et accès
 
-- **Sans connexion** : toutes les plateformes en vignettes (logo + nom) ; boutons « Demander une démo » (Web3Forms → contact@cegitgroup.com) et « Se connecter ».
-- **Collègue connecté** (bouton « Connexion », adresse @cegitgroup.com) : seulement les vignettes cochées pour lui.
-- **Administrateur** : toutes les vignettes, plus le lien « Gérer les accès ».
+Toutes les plateformes s'affichent en vignettes (logo, nom, « Demander une démo », « Se connecter »).
+« Se connecter » ouvre la plateforme, protégée par Cloudflare Access : code reçu par e-mail sur une adresse
+@cegitgroup.com, puis accès si la personne est autorisée, sinon « L'accès à cette plateforme est restreint. ».
 
-Fichiers :
-- `assets/plateformes.json` : liste des plateformes (nom, rubrique, logo, lien).
-- `assets/acces.json` : qui voit quoi (`admins`, `tous`, `utilisateurs`). Se modifie avec la page **`gerer-acces.html`** : cocher, télécharger `acces.json`, le déposer dans `assets/` sur GitHub.
+## Gestion des accès (back-office `gerer-acces.html`)
 
-Limite : la connexion vérifie le domaine de l'adresse mais n'envoie pas de code (filtre d'affichage).
-Les démos restent protégées par Cloudflare Access (code envoyé sur l'adresse @cegitgroup.com).
+Tableau Membres / Plateformes : cocher = autorisé ; rôle Administrateur = accès à tout. « Enregistrer et appliquer » :
+1. enregistre les droits dans la **variable de dépôt privée** `ACCES_CEGIT` (jamais publiée dans le dépôt ni dans les journaux) ;
+2. lance le workflow `.github/workflows/acces-cloudflare.yml`, qui exécute `tools/acces-cloudflare.mjs` :
+   une application Access « CEGIT – Nom » par plateforme, avec la liste des adresses autorisées et le message de refus.
+   La case « Simulation » liste les changements sans rien modifier.
+
+Mise en place (une fois) :
+- **Secrets du dépôt** (Settings › Secrets and variables › Actions › Secrets) : `CF_API_TOKEN` (jeton Cloudflare :
+  Access: Apps and Policies — Edit ; Access: Organizations, Identity Providers, and Groups — Read) et `CF_ACCOUNT_ID`.
+- **Jeton GitHub du back-office** (github.com › Settings › Developer settings › Fine-grained tokens) : propriétaire
+  `cegitgroup`, dépôt `cegitgroup.github.io` seulement, permissions **Actions : Read and write** et **Variables : Read and write**.
+  Il se saisit dans le back-office et reste dans le navigateur.
+
+Plateformes : liste dans `assets/plateformes.json` (+ logo dans `assets/logos/`, + vignette dans `index.html`).
 
 ## Droits
 

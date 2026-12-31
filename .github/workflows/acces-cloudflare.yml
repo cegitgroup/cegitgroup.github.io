@@ -1,0 +1,31 @@
+# Applique dans Cloudflare Access les droits enregistrés depuis gerer-acces.html.
+# Déclenché par le back-office (ou à la main : Actions › « Accès aux plateformes (Cloudflare) » › Run workflow).
+name: Accès aux plateformes (Cloudflare)
+on:
+  workflow_dispatch:
+    inputs:
+      simulation:
+        description: "Simulation : lister les changements sans rien modifier"
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: acces-cloudflare
+  cancel-in-progress: false
+jobs:
+  appliquer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Appliquer les droits dans Cloudflare Access
+        run: node tools/acces-cloudflare.mjs
+        env:
+          ACCES_CEGIT: ${{ vars.ACCES_CEGIT }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          SIMULATION: ${{ inputs.simulation }}

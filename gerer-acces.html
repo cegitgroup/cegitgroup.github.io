@@ -4,127 +4,213 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>CEGIT · Gérer les accès aux plateformes</title>
+<title>CEGIT · Gestion des accès aux plateformes</title>
+<link rel="icon" href="assets/logo-cegit.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&family=Open+Sans:wght@400;600;700&display=swap">
 <style>
-:root{--bg:#F6F6F4;--surface:#fff;--soft:#EEEEEB;--line:#E2E2DE;--fg:#2B2B2A;--muted:#5A5A57;--accent:#F39200;--accent-strong:#D46F00;--accent-soft:#FDEBD3;--accent-ink:#8A4700;--f-display:"Ubuntu",system-ui,sans-serif;--f-body:"Open Sans",system-ui,sans-serif}
+:root{--bg:#F6F6F4;--surface:#fff;--soft:#EEEEEB;--line:#E2E2DE;--fg:#2B2B2A;--muted:#5A5A57;--accent:#F39200;--accent-strong:#D46F00;--accent-soft:#FDEBD3;--accent-ink:#8A4700;--brand-deep:#2B2B2A;--f-display:"Ubuntu",system-ui,sans-serif;--f-body:"Open Sans",system-ui,sans-serif}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 var(--f-body)}
 .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
 header{background:var(--surface);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
-header img{height:34px}
+header img{height:34px;display:block}
 header a{color:var(--muted);font:500 15px var(--f-display);text-decoration:none}
-h1{font:700 28px var(--f-display);margin:28px 0 4px}
-h2{font:700 19px var(--f-display);margin:0 0 6px}
-.intro{color:var(--muted);margin:0 0 20px;max-width:820px}
-.boite{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:18px}
+.bandeau{background:var(--brand-deep);color:#fff;padding:30px 0 26px}
+.bandeau .k{font:500 13px var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.bandeau h1{font:700 28px var(--f-display);margin:6px 0 6px}
+.bandeau p{color:#D9D9D6;margin:0;max-width:820px}
+h2{font:700 18px var(--f-display);margin:0 0 8px}
+.boite{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;margin:18px 0}
 .ligne{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-input[type=email]{font:14px var(--f-body);padding:8px 10px;border:1px solid var(--line);border-radius:8px;min-width:280px;background:var(--bg)}
-.btn{font:500 14px var(--f-display);padding:8px 13px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;text-decoration:none;display:inline-block}
+input[type=password],textarea{font:14px var(--f-body);padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
+input[type=password]{min-width:360px}
+textarea{width:100%;min-height:70px;resize:vertical}
+.btn{font:500 14px var(--f-display);padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;text-decoration:none;display:inline-block}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accent-strong)}
 .btn.sm{padding:4px 9px;font-size:12px}
-.puce{display:inline-flex;align-items:center;gap:6px;background:var(--soft);border-radius:999px;padding:4px 6px 4px 12px;font-size:14px}
-.puce button{border:0;background:none;cursor:pointer;color:var(--muted);font-size:16px;line-height:1}
-.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
-table{border-collapse:collapse;font-size:13px}
-th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:center}
-th.p{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;font:500 12px var(--f-display);vertical-align:bottom;padding:10px 4px}
-th.p img{width:20px;height:20px;border-radius:4px;transform:rotate(90deg);margin-bottom:6px}
-td.u,th.u{text-align:left;position:sticky;left:0;background:var(--surface);white-space:nowrap;font-weight:600;padding-left:14px}
-tr.tous td{background:var(--accent-soft)}
-tr.tous td.u{background:var(--accent-soft);color:var(--accent-ink)}
-td.res{color:var(--muted);font-size:11px}
-input[type=checkbox]{width:17px;height:17px;accent-color:var(--accent);cursor:pointer}
-td.auto{color:var(--muted)}
-.etapes{margin:8px 0 0;padding-left:20px}.etapes li{margin:4px 0}
-.msg{padding:10px 14px;border-radius:8px;margin:10px 0;background:var(--accent-soft);color:var(--accent-ink)}
-.barre{position:sticky;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding:12px 0;margin-top:10px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.aide{color:var(--muted);font-size:13px;margin:6px 0 0}
+table.acces{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:18px}
+table.acces th{font:700 14px var(--f-display);text-align:left;background:var(--soft);padding:10px 14px}
+table.acces td{border-top:1px solid var(--line);padding:12px 14px;vertical-align:top}
+td.membre{width:290px}
+td.membre b{display:block;word-break:break-all}
+td.membre select{margin-top:8px;font:14px var(--f-body);padding:5px 8px;border-radius:6px;border:1px solid var(--line)}
+.cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:6px 14px}
+.cases label{display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer;padding:3px 0}
+.cases img{width:20px;height:20px;border-radius:4px;object-fit:contain}
+.cases input{width:17px;height:17px;accent-color:var(--accent);margin:0}
+tr.admin .cases{opacity:.6}
+.tag-admin{display:inline-block;font:500 11px var(--f-display);text-transform:uppercase;letter-spacing:.06em;background:var(--accent-soft);color:var(--accent-ink);padding:2px 8px;border-radius:4px;margin-top:6px}
+.msg{padding:10px 14px;border-radius:8px;margin:12px 0}
+.msg.ok{background:#E6F4EA;color:#1E5E2F}.msg.err{background:#FCE8E6;color:#8C1D18}.msg.info{background:var(--accent-soft);color:var(--accent-ink)}
+.barre{position:sticky;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding:12px 0;margin-top:20px}
 .barre .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .modif{font-weight:600;color:var(--accent-ink)}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
 <header><div class="wrap"><a href="./"><img src="assets/logo-cegit.png" alt="CEGIT"></a><a href="./">← Retour à la vitrine</a></div></header>
+<div class="bandeau"><div class="wrap">
+  <div class="k">Administration</div>
+  <h1>Accès des membres aux plateformes</h1>
+  <p>Coché = autorisé. Les administrateurs ont accès à toutes les plateformes. Un membre non autorisé qui clique sur « Se connecter » voit, après le code reçu par e-mail : « L'accès à cette plateforme est restreint. »</p>
+</div></div>
+
 <main class="wrap">
-  <h1>Accès aux plateformes</h1>
-  <p class="intro">Sans connexion, la vitrine montre toutes les vignettes. Une fois connecté avec son adresse @cegitgroup.com, chaque collègue ne voit que les vignettes cochées pour lui. La ligne orange coche une plateforme pour tous les collègues.</p>
-
-  <div class="boite">
-    <h2>Ajouter un collègue</h2>
-    <form class="ligne" id="f-ajout"><input type="email" id="nouvel" placeholder="prenom.nom@cegitgroup.com" required><button class="btn primary" type="submit">Ajouter</button></form>
+  <div class="boite" id="b-jeton">
+    <h2>Connexion au back-office</h2>
+    <form class="ligne" id="f-jeton">
+      <input type="password" id="jeton" placeholder="Jeton GitHub du back-office" autocomplete="off" required>
+      <label class="ligne" style="gap:6px;font-size:14px"><input type="checkbox" id="memo"> Se souvenir sur cet ordinateur</label>
+      <button class="btn primary" type="submit">Ouvrir</button>
+    </form>
+    <p class="aide">Le jeton reste dans ce navigateur ; il n'est envoyé qu'à GitHub. Pour le créer : README du dépôt, section « Gestion des accès ».</p>
   </div>
 
-  <div class="table-wrap" id="tableau"></div>
+  <div id="alerte"></div>
 
-  <div class="boite" style="margin-top:18px">
-    <h2>Administrateurs</h2>
-    <p class="intro" style="margin-bottom:8px">Ils voient toutes les plateformes et le lien « Gérer les accès ».</p>
-    <div class="ligne" id="admins"></div>
-    <form class="ligne" id="f-admin" style="margin-top:10px"><input type="email" id="nouvel-admin" placeholder="adresse administrateur" required><button class="btn" type="submit">Ajouter un administrateur</button></form>
-  </div>
+  <div id="appli" hidden>
+    <table class="acces">
+      <thead><tr><th>Membres</th><th>Plateformes</th></tr></thead>
+      <tbody id="corps"></tbody>
+    </table>
 
-  <div class="boite">
-    <h2>Enregistrer</h2>
-    <ol class="etapes">
-      <li>Cliquez sur <b>Télécharger acces.json</b> (en bas de page).</li>
-      <li>Ouvrez <a href="https://github.com/cegitgroup/cegitgroup.github.io/upload/main/assets" target="_blank" rel="noopener">le dossier assets du dépôt sur GitHub</a> (connecté avec un compte du CEGIT), glissez le fichier, puis <b>Commit changes</b>.</li>
-      <li>La vitrine est à jour 1 à 2 minutes plus tard.</li>
-    </ol>
+    <div class="boite">
+      <h2>Ajouter des membres</h2>
+      <textarea id="nouveaux" placeholder="prenom.nom@cegitgroup.com (une adresse par ligne)"></textarea>
+      <div class="ligne" style="margin-top:8px"><button class="btn" type="button" id="b-ajouter">Ajouter</button><span class="aide" style="margin:0">Adresses @cegitgroup.com uniquement. Un nouveau membre n'a accès à rien tant que vous ne cochez pas.</span></div>
+    </div>
   </div>
 </main>
-<div class="barre"><div class="wrap"><span id="statut"></span><button class="btn primary" id="b-telecharger" type="button">Télécharger acces.json</button></div></div>
+
+<div class="barre" id="barre" hidden><div class="wrap">
+  <span id="statut"></span>
+  <span class="ligne">
+    <label class="ligne" style="gap:6px;font-size:14px" title="Liste les changements dans le journal sans rien modifier"><input type="checkbox" id="simulation"> Simulation</label>
+    <button class="btn" type="button" id="b-annuler">Annuler</button>
+    <button class="btn primary" type="button" id="b-enregistrer">Enregistrer et appliquer</button>
+  </span>
+</div></div>
 
 <script>
+const DEPOT = 'cegitgroup/cegitgroup.github.io';
+const VARIABLE = 'ACCES_CEGIT';
+const WORKFLOW = 'acces-cloudflare.yml';
 const DOMAINE = 'cegitgroup.com';
+const API = 'https://api.github.com/repos/' + DEPOT;
 const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-let P = [], A = null, initial = '';
 const $ = (id) => document.getElementById(id);
-const json = () => JSON.stringify({ _aide: A._aide, admins: [...A.admins].sort(), tous: P.map((p) => p.id).filter((id) => A.tous.includes(id)),
-  utilisateurs: Object.fromEntries(Object.keys(A.utilisateurs).sort().map((e) => [e, P.map((p) => p.id).filter((id) => A.utilisateurs[e].includes(id))])) }, null, 1);
+let JETON = null, P = [], M = {}, initial = '', existe = false;
+
+function alerte(type, html) { $('alerte').innerHTML = html ? `<div class="msg ${type}">${html}</div>` : ''; }
+async function gh(methode, chemin, corps) {
+  const r = await fetch(API + chemin, { method: methode, headers: { Authorization: 'Bearer ' + JETON, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', ...(corps ? { 'Content-Type': 'application/json' } : {}) }, body: corps ? JSON.stringify(corps) : undefined });
+  if (r.status === 404 && methode === 'GET') return null;
+  if (!r.ok) {
+    const j = await r.json().catch(() => ({}));
+    if (r.status === 401) throw new Error('Jeton GitHub refusé (expiré ou incorrect).');
+    if (r.status === 403 || r.status === 404) throw new Error("Ce jeton n'a pas les droits nécessaires sur le dépôt (Variables et Actions en écriture).");
+    throw new Error(`GitHub ${r.status} : ${j.message || ''}`);
+  }
+  return r.status === 204 ? {} : r.json().catch(() => ({}));
+}
+const ordre = () => Object.keys(M).sort((a, b) => (M[a].role === 'admin' ? 0 : 1) - (M[b].role === 'admin' ? 0 : 1) || a.localeCompare(b));
+const etat = () => JSON.stringify({ membres: Object.fromEntries(ordre().map((e) => [e, { role: M[e].role, plateformes: P.map((p) => p.id).filter((id) => M[e].plateformes.includes(id)) }])) });
 
 function rendre() {
-  const emails = Object.keys(A.utilisateurs).sort();
-  const tete = `<tr><th class="u">Collègue</th>${P.map((p) => `<th class="p" title="${esc(p.nom)}"><img src="${esc(p.logo)}" alt=""> ${esc(p.nom)}</th>`).join('')}<th></th></tr>`;
-  const tous = `<tr class="tous"><td class="u">Tous les collègues</td>${P.map((p) => `<td><input type="checkbox" data-tous="${p.id}" ${A.tous.includes(p.id) ? 'checked' : ''} aria-label="Tous – ${esc(p.nom)}"></td>`).join('')}<td></td></tr>`;
-  const lignes = emails.map((e) => `<tr><td class="u">${esc(e)}</td>${P.map((p) => A.tous.includes(p.id)
-    ? '<td class="auto" title="Ouverte à tous">✓</td>'
-    : `<td><input type="checkbox" data-u="${esc(e)}" data-p="${p.id}" ${A.utilisateurs[e].includes(p.id) ? 'checked' : ''} aria-label="${esc(e)} – ${esc(p.nom)}"></td>`).join('')}
-    <td><button class="btn sm" data-suppr="${esc(e)}" type="button">Retirer</button></td></tr>`).join('');
-  $('tableau').innerHTML = `<table>${tete}${tous}${lignes}</table>`;
-  $('admins').innerHTML = A.admins.map((e) => `<span class="puce">${esc(e)}<button type="button" data-suppr-admin="${esc(e)}" aria-label="Retirer">×</button></span>`).join('') || '<span style="color:var(--muted)">Aucun administrateur : ajoutez votre adresse.</span>';
-  const m = json() !== initial;
-  $('statut').innerHTML = m ? '<span class="modif">Modifications à enregistrer : téléchargez le fichier puis déposez-le sur GitHub.</span>' : 'Aucune modification.';
+  $('corps').innerHTML = ordre().map((e) => {
+    const m = M[e], adm = m.role === 'admin';
+    return `<tr class="${adm ? 'admin' : ''}"><td class="membre"><b>${esc(e)}</b>
+      <select data-role="${esc(e)}" aria-label="Rôle de ${esc(e)}"><option value="membre" ${adm ? '' : 'selected'}>Membre</option><option value="admin" ${adm ? 'selected' : ''}>Administrateur</option></select>
+      <button class="btn sm" type="button" data-suppr="${esc(e)}" style="margin-left:6px">Retirer</button>
+      ${adm ? '<br><span class="tag-admin">Accès à tout</span>' : `<div class="aide">${m.plateformes.length} / ${P.length} autorisée(s) · <a href="#" data-tout="${esc(e)}">tout cocher</a> · <a href="#" data-rien="${esc(e)}">tout décocher</a></div>`}</td>
+      <td><div class="cases">${P.map((p) => `<label><input type="checkbox" data-m="${esc(e)}" data-p="${p.id}" ${adm || m.plateformes.includes(p.id) ? 'checked' : ''} ${adm ? 'disabled' : ''}><img src="${esc(p.logo)}" alt="">${esc(p.nom)}</label>`).join('')}</div></td></tr>`;
+  }).join('') || `<tr><td colspan="2" class="aide">Aucun membre : ajoutez les adresses ci-dessous.</td></tr>`;
+  statut();
+}
+function statut() {
+  const modif = etat() !== initial;
+  const nbAdm = Object.values(M).filter((m) => m.role === 'admin').length;
+  $('statut').innerHTML = !nbAdm ? '<span class="modif">Il faut au moins un administrateur.</span>' : modif ? '<span class="modif">Modifications non enregistrées.</span>' : 'À jour.';
+  $('b-enregistrer').disabled = !nbAdm || (!modif && !$('simulation').checked);
+  $('b-annuler').disabled = !modif;
 }
 
-document.addEventListener('change', (e) => {
-  const c = e.target;
-  if (c.dataset.tous) { A.tous = c.checked ? [...new Set([...A.tous, c.dataset.tous])] : A.tous.filter((x) => x !== c.dataset.tous); }
-  else if (c.dataset.u) { const l = A.utilisateurs[c.dataset.u]; A.utilisateurs[c.dataset.u] = c.checked ? [...new Set([...l, c.dataset.p])] : l.filter((x) => x !== c.dataset.p); }
-  else return;
+document.addEventListener('change', (ev) => {
+  const c = ev.target;
+  if (c.dataset.m) { const l = new Set(M[c.dataset.m].plateformes); c.checked ? l.add(c.dataset.p) : l.delete(c.dataset.p); M[c.dataset.m].plateformes = [...l]; rendre(); }
+  else if (c.dataset.role) { M[c.dataset.role].role = c.value; rendre(); }
+  else if (c.id === 'simulation') statut();
+});
+document.addEventListener('click', (ev) => {
+  const t = ev.target;
+  if (t.dataset.suppr) { if (confirm(`Retirer ${t.dataset.suppr} ? Il n'aura plus accès à aucune plateforme.`)) { delete M[t.dataset.suppr]; rendre(); } }
+  else if (t.dataset.tout) { ev.preventDefault(); M[t.dataset.tout].plateformes = P.map((p) => p.id); rendre(); }
+  else if (t.dataset.rien) { ev.preventDefault(); M[t.dataset.rien].plateformes = []; rendre(); }
+});
+$('b-ajouter').onclick = () => {
+  const lignes = $('nouveaux').value.split(/[\s,;]+/).map((x) => x.trim().toLowerCase()).filter(Boolean);
+  const refus = lignes.filter((x) => !/^[^@\s]+@cegitgroup\.com$/.test(x));
+  lignes.filter((x) => !refus.includes(x)).forEach((x) => { M[x] ||= { role: 'membre', plateformes: [] }; });
+  $('nouveaux').value = refus.join('\n');
+  alerte(refus.length ? 'err' : '', refus.length ? `Adresses non ajoutées (domaine @${DOMAINE} uniquement) : ${refus.map(esc).join(', ')}` : '');
   rendre();
-});
-document.addEventListener('click', (e) => {
-  const b = e.target.closest('[data-suppr],[data-suppr-admin]'); if (!b) return;
-  if (b.dataset.suppr) delete A.utilisateurs[b.dataset.suppr];
-  else A.admins = A.admins.filter((x) => x !== b.dataset.supprAdmin);
+};
+$('b-annuler').onclick = () => { charger().catch((e) => alerte('err', esc(e.message))); };
+
+async function charger() {
+  const [plats, v] = await Promise.all([fetch('assets/plateformes.json?v=' + Date.now(), { cache: 'no-store' }).then((r) => r.json()), gh('GET', '/actions/variables/' + VARIABLE)]);
+  P = plats; existe = !!v; M = {};
+  if (v) { try { for (const [e, m] of Object.entries(JSON.parse(v.value).membres || {})) M[e] = { role: m.role === 'admin' ? 'admin' : 'membre', plateformes: m.plateformes || [] }; } catch { alerte('err', "Contenu de la variable ACCES_CEGIT illisible : il sera remplacé à l'enregistrement."); } }
+  initial = v ? etat() : '';
+  $('b-jeton').hidden = true; $('appli').hidden = false; $('barre').hidden = false;
+  if (!v) alerte('info', 'Première utilisation : ajoutez les membres, choisissez les rôles, cochez, puis « Enregistrer et appliquer ».');
   rendre();
+}
+
+$('f-jeton').addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  JETON = $('jeton').value.trim();
+  try { await charger(); ($('memo').checked ? localStorage : sessionStorage).setItem('cegit-jeton', JETON); }
+  catch (e) { alerte('err', esc(e.message)); }
 });
-const valide = (email) => { if (!email.endsWith('@' + DOMAINE)) { alert('Adresse @' + DOMAINE + ' uniquement.'); return false; } return true; };
-$('f-ajout').addEventListener('submit', (e) => { e.preventDefault(); const m = $('nouvel').value.trim().toLowerCase(); if (!valide(m)) return; A.utilisateurs[m] ||= []; $('nouvel').value = ''; rendre(); });
-$('f-admin').addEventListener('submit', (e) => { e.preventDefault(); const m = $('nouvel-admin').value.trim().toLowerCase(); if (!valide(m)) return; if (!A.admins.includes(m)) A.admins.push(m); $('nouvel-admin').value = ''; rendre(); });
-$('b-telecharger').addEventListener('click', () => {
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([json() + '\n'], { type: 'application/json' }));
-  a.download = 'acces.json'; a.click(); URL.revokeObjectURL(a.href);
-});
-window.addEventListener('beforeunload', (e) => { if (A && json() !== initial) { e.preventDefault(); e.returnValue = ''; } });
-(async () => {
-  const v = Date.now();
-  [P, A] = await Promise.all([fetch('assets/plateformes.json?v=' + v, { cache: 'no-store' }).then((r) => r.json()), fetch('assets/acces.json?v=' + v, { cache: 'no-store' }).then((r) => r.json())]);
-  A.admins ||= []; A.tous ||= []; A.utilisateurs ||= {};
-  initial = json(); rendre();
-})();
+
+$('b-enregistrer').onclick = async () => {
+  const b = $('b-enregistrer'); b.disabled = true;
+  const sim = $('simulation').checked;
+  try {
+    const valeur = etat();
+    if (valeur !== initial) {
+      if (existe) await gh('PATCH', '/actions/variables/' + VARIABLE, { name: VARIABLE, value: valeur });
+      else { await gh('POST', '/actions/variables', { name: VARIABLE, value: valeur }); existe = true; }
+      initial = valeur;
+    }
+    const depuis = new Date(Date.now() - 10000).toISOString().slice(0, 19);
+    await gh('POST', `/actions/workflows/${WORKFLOW}/dispatches`, { ref: 'main', inputs: { simulation: sim ? 'true' : 'false' } });
+    alerte('info', `Droits enregistrés. ${sim ? 'Simulation' : 'Application dans Cloudflare'} en cours (environ une minute)…`);
+    statut();
+    let run = null;
+    for (let i = 0; i < 60; i++) {
+      await new Promise((r) => setTimeout(r, 4000));
+      const j = await gh('GET', `/actions/workflows/${WORKFLOW}/runs?event=workflow_dispatch&per_page=5`);
+      run = (j?.workflow_runs || []).find((r) => r.created_at >= depuis) || null;
+      if (run && run.status === 'completed') break;
+    }
+    if (!run) alerte('info', "Enregistré. L'application dans Cloudflare n'a pas encore démarré : voir l'onglet Actions du dépôt.");
+    else if (run.status !== 'completed') alerte('info', `Enregistré. Application toujours en cours : <a href="${esc(run.html_url)}" target="_blank" rel="noopener">suivre sur GitHub</a>.`);
+    else if (run.conclusion === 'success') alerte('ok', `${sim ? 'Simulation terminée : la liste des changements est dans le' : 'Accès appliqués dans Cloudflare. Détail dans le'} <a href="${esc(run.html_url)}" target="_blank" rel="noopener">journal</a>.`);
+    else alerte('err', `L'application dans Cloudflare a échoué : voir le <a href="${esc(run.html_url)}" target="_blank" rel="noopener">journal</a>. Les droits sont bien enregistrés ; relancez après correction.`);
+  } catch (e) { alerte('err', esc(e.message)); }
+  statut();
+};
+window.addEventListener('beforeunload', (e) => { if (initial !== '' && etat() !== initial) { e.preventDefault(); e.returnValue = ''; } });
+
+const memo = localStorage.getItem('cegit-jeton') || sessionStorage.getItem('cegit-jeton');
+if (memo) { JETON = memo; charger().catch((e) => { alerte('err', esc(e.message)); localStorage.removeItem('cegit-jeton'); sessionStorage.removeItem('cegit-jeton'); }); }
 </script>
 </body>
 </html>
