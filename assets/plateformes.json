@@ -35,6 +35,13 @@
   "url": "https://carte-realisations.pages.dev/"
  },
  {
+  "id": "senterritoires",
+  "nom": "SenTerritoires",
+  "section": "pilotage",
+  "logo": "assets/logos/senterritoires.png",
+  "url": "https://senterritoires.pages.dev/"
+ },
+ {
   "id": "observatoire-territoires",
   "nom": "Observatoire des territoires",
   "section": "pilotage",
