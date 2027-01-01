@@ -84,6 +84,7 @@ const ancienne = () => apps.find((a) => a.name === ANCIENNE);
 
 console.log(`${membres.length} membre(s), dont ${admins.length} administrateur(s) ; ${PLATEFORMES.length} plateformes.${SIMULATION ? ' MODE SIMULATION : rien ne sera modifié.' : ''}`);
 let nb = 0;
+const enAttente = [];
 const fait = (txt) => { nb++; console.log((SIMULATION ? '• à faire : ' : '✓ ') + txt); };
 
 for (const p of PLATEFORMES) {
@@ -125,7 +126,12 @@ for (const p of PLATEFORMES) {
       session_duration: DUREE, app_launcher_visible: true, custom_deny_url: PAGE_REFUS,
       ...(otp ? { allowed_idps: [otp.id], auto_redirect_to_identity: true } : {}),
       policies: [{ id: pol.id, precedence: 1 }],
-    }); } catch (err) { if (restaurer) await restaurer().catch(() => {}); throw err; }
+    }); } catch (err) {
+      if (restaurer) await restaurer().catch(() => {});
+      // Site Cloudflare Pages pas encore créé : on le signale et on traite les plateformes suivantes.
+      if (!/does not belong to zone/i.test(err.message)) throw err;
+      nb--; enAttente.push(p); console.log(`::warning::${p.nom} : ${p.hote} n'existe pas encore dans Cloudflare Pages. Créez le site, puis relancez aussitôt pour le protéger.`);
+    }
   } else {
     const ids = (app.policies || []).map((x) => x.id);
     if (!pol || ids.length !== 1 || ids[0] !== pol.id || app.custom_deny_url !== PAGE_REFUS) {
@@ -138,3 +144,4 @@ for (const p of PLATEFORMES) {
   }
 }
 console.log(nb ? `${nb} changement(s) ${SIMULATION ? 'à appliquer' : 'appliqué(s)'}.` : 'Cloudflare Access est déjà à jour.');
+if (enAttente.length) console.log(`En attente du site Cloudflare Pages : ${enAttente.map((p) => p.nom).join(', ')}.`);
