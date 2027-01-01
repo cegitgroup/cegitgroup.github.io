@@ -23,7 +23,8 @@ Toutes les plateformes s'affichent en vignettes (logo, nom, « Demander une dém
   ajout d'adresses, « Enregistrer et appliquer » (case Simulation pour tester).
 
 Fonctionnement :
-- Les droits sont dans la **variable de dépôt privée** `ACCES_CEGIT` (jamais publiée).
+- Les droits sont dans la **variable de dépôt privée** `ACCES_CEGIT` (jamais publiée). L'administration les transmet au workflow,
+  qui n'affiche ni adresse ni rôle : les journaux du dépôt sont publics.
 - Le workflow `.github/workflows/acces-cloudflare.yml` (`tools/acces-cloudflare.mjs`) crée dans Cloudflare Access une application
   « CEGIT – Nom » par plateforme (adresses autorisées, redirection vers `acces-restreint.html` en cas de refus)
   et « CEGIT – Connexion » (tous les membres).

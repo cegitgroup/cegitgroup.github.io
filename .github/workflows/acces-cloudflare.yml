@@ -1,5 +1,7 @@
-# Applique dans Cloudflare Access les droits enregistrés depuis gerer-acces.html.
-# Déclenché par le back-office (ou à la main : Actions › « Accès aux plateformes (Cloudflare) » › Run workflow).
+# Applique dans Cloudflare Access les droits enregistrés dans l'administration (connexion-cegit.pages.dev/admin/).
+# À lancer depuis l'administration : c'est elle qui transmet les droits.
+# Le dépôt et ses journaux sont PUBLICS : ne jamais placer inputs.acces ni vars.ACCES_CEGIT dans « env », « run »
+# ou « with » (GitHub les afficherait). Le script lit les droits dans le fichier d'événement.
 name: Accès aux plateformes (Cloudflare)
 on:
   workflow_dispatch:
@@ -8,6 +10,10 @@ on:
         description: "Simulation : lister les changements sans rien modifier"
         type: boolean
         default: false
+      acces:
+        description: "Rempli par l'administration : laisser vide"
+        type: string
+        required: false
 permissions:
   contents: read
 concurrency:
@@ -25,7 +31,6 @@ jobs:
       - name: Appliquer les droits dans Cloudflare Access
         run: node tools/acces-cloudflare.mjs
         env:
-          ACCES_CEGIT: ${{ vars.ACCES_CEGIT }}
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           SIMULATION: ${{ inputs.simulation }}

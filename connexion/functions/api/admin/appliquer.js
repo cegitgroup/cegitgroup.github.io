@@ -1,10 +1,12 @@
 // Lance l'application des droits dans Cloudflare Access, puis permet d'en suivre l'état.
-import { gh, json, WORKFLOW } from '../../../lib/commun.js';
+import { gh, json, lireAcces, WORKFLOW } from '../../../lib/commun.js';
 
 export async function onRequestPost({ request, env }) {
   const { simulation } = await request.json().catch(() => ({}));
   const depuis = new Date(Date.now() - 10000).toISOString().slice(0, 19);
-  await gh(env, 'POST', `/actions/workflows/${WORKFLOW}/dispatches`, { ref: 'main', inputs: { simulation: simulation ? 'true' : 'false' } });
+  // Les droits partent en entrée du workflow : ils n'apparaissent pas dans les journaux, qui sont publics.
+  const { membres } = await lireAcces(env);
+  await gh(env, 'POST', `/actions/workflows/${WORKFLOW}/dispatches`, { ref: 'main', inputs: { simulation: simulation ? 'true' : 'false', acces: JSON.stringify({ membres }) } });
   return json({ ok: true, depuis });
 }
 

@@ -1,8 +1,10 @@
-// Applique dans Cloudflare Access les droits saisis dans le back-office (gerer-acces.html).
+// Applique dans Cloudflare Access les droits saisis dans l'administration (connexion-cegit.pages.dev/admin/).
 // Lancé par le workflow GitHub « Accès aux plateformes (Cloudflare) ».
-// Entrées (variables d'environnement) :
-//   ACCES_CEGIT   JSON { membres: { "email": { role: "admin"|"membre", plateformes: ["id", …] } } }
-//                 (variable de dépôt privée, jamais affichée dans les journaux)
+// Droits : JSON { membres: { "email": { role: "admin"|"membre", plateformes: ["id", …] } } },
+//   transmis par l'administration (entrée « acces » du workflow) et lus dans le fichier d'événement de GitHub.
+//   Les journaux du dépôt sont publics : ne jamais passer ces droits par « env » ni afficher une adresse.
+//   En local, pour les essais seulement : variable d'environnement ACCES_CEGIT.
+// Variables d'environnement :
 //   CF_API_TOKEN, CF_ACCOUNT_ID   (secrets du dépôt)
 //   SIMULATION=true  → liste les changements sans rien modifier
 // Pour chaque plateforme de assets/plateformes.json : une application Access « CEGIT – Nom »
@@ -21,8 +23,15 @@ const BASE = (process.env.CF_API_BASE || 'https://api.cloudflare.com/client/v4')
 
 function stop(msg) { console.error('ERREUR : ' + msg); process.exit(1); }
 if (!process.env.CF_API_TOKEN || !process.env.CF_ACCOUNT_ID) stop('secrets CF_API_TOKEN et CF_ACCOUNT_ID manquants dans le dépôt.');
+const SUR_GITHUB = process.env.GITHUB_ACTIONS === 'true';
+function lireDroits() {
+  if (!SUR_GITHUB) return process.env.ACCES_CEGIT || '';
+  return JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8')).inputs?.acces || '';
+}
 let acces;
-try { acces = JSON.parse(process.env.ACCES_CEGIT || ''); } catch { stop('variable ACCES_CEGIT absente ou illisible : enregistrez depuis le back-office.'); }
+try { acces = JSON.parse(lireDroits()); } catch { stop("droits non transmis : lancez l'application depuis l'administration (https://connexion-cegit.pages.dev/admin/)."); }
+// Filet de sécurité : GitHub masque ces adresses si un message d'erreur venait à en contenir une.
+if (SUR_GITHUB) for (const e of Object.keys(acces?.membres || {})) console.log('::add-mask::' + e);
 const membres = Object.entries(acces.membres || {})
   .map(([e, m]) => [String(e).trim().toLowerCase(), m])
   .filter(([e]) => e.endsWith('@' + DOMAINE));
